@@ -1,1 +1,2 @@
-ZIP entpacken, alle Dateien in harry-68/Golftrip hochladen, Commit changes. Safari: https://harry-68.github.io/Golftrip/ öffnen, Teilen, Zum Home-Bildschirm. Offline nach erstem erfolgreichen Online-Aufruf. Daten lokal, keine Cloud-Synchronisierung. Backup regelmässig exportieren.
+# Harry’s Golftrip 4.0
+Alle sieben Dateien im bestehenden GitHub-Repository hochladen. Setup: 2–24 Spieler, 1–21 Tage. Bestehende lokale Daten werden übernommen; vor Änderungen Backup exportieren. Flight-Verteilung ist heuristisch optimiert. Keine Cloud-Synchronisierung.
