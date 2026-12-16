@@ -1,0 +1,1 @@
+ZIP entpacken, alle Dateien in harry-68/Golftrip hochladen, Commit changes. Safari: https://harry-68.github.io/Golftrip/ öffnen, Teilen, Zum Home-Bildschirm. Offline nach erstem erfolgreichen Online-Aufruf. Daten lokal, keine Cloud-Synchronisierung. Backup regelmässig exportieren.
