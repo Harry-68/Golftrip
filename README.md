@@ -1,2 +1,1 @@
-# Harry’s Golftrip 4.0
-Alle sieben Dateien im bestehenden GitHub-Repository hochladen. Setup: 2–24 Spieler, 1–21 Tage. Bestehende lokale Daten werden übernommen; vor Änderungen Backup exportieren. Flight-Verteilung ist heuristisch optimiert. Keine Cloud-Synchronisierung.
+Version 5: Alle Dateien ins GitHub-Hauptverzeichnis hochladen. Backup vorher exportieren. Fotos lokal, keine OCR oder Cloud. Course Handicap nach WHS, 100% Vorgabe, 18 Löcher. Plus-Handicap negativ eingeben.
