@@ -1,10 +1,10 @@
-# Harry’s Golftrip V7.2 Cloud – persönlich konfiguriert
+# Harry’s Golftrip V8.0 Cloud – persönlich konfiguriert
 
 ## Update
 1. In der bisherigen App unter Setup ein Backup exportieren.
-2. ZIP entpacken und alle sieben Dateien ins Hauptverzeichnis von harry-68/Golftrip hochladen (bestehende Dateien ersetzen).
+2. ZIP entpacken und die sieben Website-Dateien ins Hauptverzeichnis von harry-68/Golftrip hochladen (bestehende Dateien ersetzen). Die zusätzlich enthaltene SQL-Datei cloud-gastzugang.sql nur im bestehenden Supabase-Projekt ausführen, nicht bei GitHub hochladen.
 3. In GitHub Commit changes wählen. Nach Veröffentlichung die Seite neu laden.
-Der lokale Speicherschlüssel ist unverändert. Bis zur Einrichtung der Cloud funktioniert die App weiterhin lokal. Die SQL-Einrichtung wurde bereits mit der Version V7.0 erledigt; sie muss für dieses Update nicht wiederholt werden.
+Der lokale Speicherschlüssel ist unverändert. Bis zur Einrichtung der Cloud funktioniert die App weiterhin lokal. Die grundlegende SQL-Einrichtung von V7.0 muss nicht wiederholt werden. Für den neuen Gastzugang ist einmalig cloud-gastzugang.sql im bestehenden Supabase-Projekt erforderlich.
 
 ## Backup
 Setup > Speichern unter … öffnet auf unterstützten Browsern einen Speicherdialog.
@@ -35,7 +35,7 @@ Die verfügbaren Teilen- und Druckoptionen hängen vom Gerät ab. Ein AirPrint-k
 
 ## Cloud einrichten (bereits erledigt für Harrys Projekt)
 
-Die Project URL und der öffentliche Publishable Key sind in der V7.2 bereits hinterlegt. Du musst auf deinen Geräten nur noch deine eigene E-Mail-Adresse und dein persönliches Passwort eingeben. Das zuvor ausgeführte SQL-Skript befindet sich im ursprünglichen V7.0-Paket. Die nachfolgenden Schritte 1–2 dokumentieren die Einrichtung zur späteren Referenz.
+Die Project URL und der öffentliche Publishable Key sind in der V8.0 bereits hinterlegt. Du musst auf deinen Geräten nur noch deine eigene E-Mail-Adresse und dein persönliches Passwort eingeben. Das zuvor ausgeführte SQL-Skript befindet sich im ursprünglichen V7.0-Paket. Die nachfolgenden Schritte 1–2 dokumentieren die Einrichtung zur späteren Referenz.
 
 ### 1. Eigenes Supabase-Projekt erstellen
 1. https://supabase.com/dashboard öffnen, anmelden und ein neues Projekt erstellen (z.B. Harrys Golftrip). Wenn angeboten, eine europäische Datenregion wählen.
@@ -48,14 +48,14 @@ Offizielle Hilfe: https://supabase.com/docs/guides/getting-started/api-keys und 
 
 ### 2. App aktualisieren
 Auf allen Geräten vorher ein lokales Backup der jeweiligen Reise erstellen (Setup > Speichern unter).
-Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V7.2 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
+Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V8.0 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
 
 ### 3. Erstes Gerät (mit dem richtigen, aktuellsten Datenstand)
 Cloud-Status im App-Kopf oder Setup öffnen. Project URL und Publishable key sind bereits vorkonfiguriert. Mit dem in Schritt 1 erstellten Benutzer anmelden. Die App zeigt beim ersten Abgleich eine Auswahl an: Wenn noch kein Cloud-Datenstand existiert, «Dieses Gerät übernehmen» wählen. Damit wird die vorhandene Reise in deinem privaten Cloud-Konto gespeichert.
 Wenn bereits Daten in der Cloud liegen, vor der Wahl beide Versionen prüfen und bei Bedarf sichern.
 
 ### 4. Weitere Geräte
-Auf iPhone und iPad ebenfalls V7.2 öffnen und dich mit derselben E-Mail und demselben Passwort anmelden. Die Project URL und der Publishable Key sind bereits hinterlegt. Bei der ersten Verbindung mit vorhandenen Cloud-Daten und abweichendem lokalem Stand «Cloud-Stand laden» wählen (vorher lokale Daten bei Bedarf sichern). Kein neues Benutzerkonto anlegen, denn jeder Benutzer hat seinen eigenen geschützten Datenstand.
+Auf iPhone und iPad ebenfalls V8.0 öffnen und dich mit derselben E-Mail und demselben Passwort anmelden. Die Project URL und der Publishable Key sind bereits hinterlegt. Bei der ersten Verbindung mit vorhandenen Cloud-Daten und abweichendem lokalem Stand «Cloud-Stand laden» wählen (vorher lokale Daten bei Bedarf sichern). Kein neues Benutzerkonto anlegen, denn jeder Benutzer hat seinen eigenen geschützten Datenstand.
 
 Auf Wunsch kann der öffentliche Project-URL/Publishable-Key in der Zeile CLOUD_DEFAULT im index.html vorkonfiguriert werden, damit auf weiteren Geräten nur noch die Anmeldung nötig ist. Kein Passwort oder Secret Key in diese Datei schreiben.
 
@@ -64,12 +64,35 @@ Auf Wunsch kann der öffentliche Project-URL/Publishable-Key in der Zeile CLOUD_
 - Offline werden Änderungen weiterhin lokal gespeichert. Der Abgleich erfolgt beim nächsten Öffnen bzw. sobald die App wieder aktiv und online ist. iOS kann Web-Apps im Hintergrund anhalten; vor Gerätewechsel auf «Cloud synchronisiert» achten.
 - Bei abweichenden gleichzeitigen Änderungen, einer erstmaligen Verbindung oder fehlender Cloud-Reise entscheidet der Benutzer ausdrücklich, welcher gesamte Stand behalten wird. Ein Versionsvergleich auf dem Server verhindert, dass eine inzwischen aktualisierte Version still überschrieben wird. Es gibt keine automatische Feld-für-Feld-Zusammenführung. Die Konfliktansicht bietet Exporte für den lokalen und den Cloud-Datenstand.
 - Nur ein aktives Golftrip-Fenster je Browser verwenden. Änderungen aus einem anderen Fenster können einen Neustart der App erfordern.
-- Alles zurücksetzen, Backup importieren und Änderungen an Spielern/Plätzen werden als Datenänderungen synchronisiert. Abmelden löscht die auf deinem Gerät gespeicherte Reise nicht.
-- Keine automatische Übertragung an andere Benutzernamen, keine öffentliche Rangliste, keine Benutzerfreigaben für Golfkollegen in dieser Version. PDF-Export und Backups funktionieren lokal wie bisher. Verbindungsdaten und Anmeldetokens sind nicht Teil des JSON-Backups. Die Cloud synchronisiert die bisherigen Reisedaten inkl. Fotos, soweit Geräte- und Cloud-Speicher ausreichen; bei sehr vielen Fotos können Speicher- oder Übertragungsgrenzen erreicht werden. Das Passwort wird von der App nicht gespeichert; die Anmeldung wird anhand lokaler Sitzungstokens erhalten. Wie bei anderen Web-Apps nur vertrauenswürdige Geräte und Browser verwenden.
+- Alles zurücksetzen (inklusive Reise-Archiv und Platzbibliothek), Backup importieren und Änderungen an Spielern/Plätzen werden als Datenänderungen synchronisiert. Normale Backups umfassen aktive Reise, Reise-Archiv und Platzbibliothek, aber keine aktive Gastfreigabe. Abmelden löscht die auf deinem Gerät gespeicherte Reise nicht.
+- Keine automatische Übertragung an andere Benutzernamen. Die neue optionale Live-Rangliste für Gäste ist nur lesbar und benötigt einen aktiven Leselink. Eigene Score-Eingabe durch Mitspieler mit separaten Konten ist noch nicht enthalten. PDF-Export und Backups funktionieren lokal wie bisher. Verbindungsdaten und Anmeldetokens sind nicht Teil des JSON-Backups. Die Cloud synchronisiert die bisherigen Reisedaten inkl. Fotos, soweit Geräte- und Cloud-Speicher ausreichen; bei sehr vielen Fotos können Speicher- oder Übertragungsgrenzen erreicht werden. Das Passwort wird von der App nicht gespeichert; die Anmeldung wird anhand lokaler Sitzungstokens erhalten. Wie bei anderen Web-Apps nur vertrauenswürdige Geräte und Browser verwenden.
 - Supabase-Plan, Speicher, Transfer-Limits und allfällige Kosten im eigenen Dashboard überprüfen. Eine inaktive oder pausierte Datenbank kann nicht synchronisieren; lokale Daten verbleiben auf dem Gerät.
 
 Die Version wurde mit simuliertem Supabase-API-Server in mehreren getrennten Geräte-Speichern getestet. Ein echter Supabase-Account und physische iOS-Geräte wurden noch nicht getestet.
 
-## HS-Golf-Logo (V7.2)
+## HS-Golf-Logo (V7.3)
 Das persönliche Logo erscheint als App-Symbol und im App-Kopf. Die Cloud-Verbindung und die bestehenden Daten bleiben unverändert.
 Alle sieben Dateien wie gewohnt über GitHub aktualisieren. Das vorhandene Symbol auf dem iPhone- oder iPad-Home-Bildschirm wird möglicherweise von iOS zwischengespeichert. Falls es nach dem Update noch alt aussieht, zuerst die Golftrip-Daten sichern und die Cloud-Synchronisation überprüfen. Erst danach bei Bedarf das alte Home-Bildschirm-Symbol entfernen und die aktualisierte App in Safari erneut zum Home-Bildschirm hinzufügen. Die neue Installationskennung und der Versionscache sind aktualisiert. Das PDF-Layout ist unverändert.
+
+## Sonderwertungen (V7.3)
+Unter Extras den gewünschten Golftag auswählen und Nearest to Pin sowie Longest Drive einzeln mit Ein/Aus aktivieren. Pro Spieler die gültige Distanz in Metern eintragen. Ein leerer Wert bedeutet keine gültige Messung. Dezimalpunkt und Dezimalkomma mit bis zu drei Nachkommastellen werden akzeptiert; bei Nearest to Pin ist auch 0 m erlaubt. Longest Drive braucht eine positive Distanz. Die kürzeste bzw. längste Distanz gewinnt. Gleichstände werden mit allen Gewinnern angezeigt. Bei deaktiviertem Wettbewerb bleiben die gespeicherten Messungen erhalten, werden aber in der Rangliste und im PDF nicht angezeigt.
+Die Sonderwertungen stehen in der Tageswertung des jeweiligen Tags, beim Browser-Druck und im PDF (alle Tage). Aktivierte Wettbewerbe ohne gültige Messung werden als offen angezeigt. Frühere manuell erfasste Gewinner und Distanzen werden übernommen, sofern sie einem Spieler zugeordnet werden können. Sie verändern die Stableford-Punkte nicht. Cloud und Backup enthalten auch die neuen Wettbewerbe; aktualisiere deshalb alle Geräte auf V7.3.
+
+
+## Neue Funktionen in V8.0
+
+### Reise-Archiv
+Setup > Meine Reisen, oder im Spielplan auf Meine Reisen tippen. Die bisherige Reise bleibt unverändert und ist zunächst die aktive Reise. Gib ihr einen aussagekräftigen Namen. Bei «Neue Reise beginnen» Name und Anzahl Golftage eingeben; auf Wunsch die Spieler und Handicaps übernehmen. Die bisherige Reise wird mit allen Daten automatisch archiviert, und die neue startet mit leeren Scores. Einen Archiv-Eintrag öffnen, als eigenes JSON-Backup exportieren oder löschen. Beim Öffnen eines Archiv-Eintrags wird die bisherige aktive Reise wiederum gespeichert. Es ist immer nur eine Reise aktiv. Bei Speicherfehlern bleibt der bisherige Stand erhalten. Da auch archivierte Fotos den lokalen Web-App-Speicher belegen, empfiehlt sich bei vielen Reisen oder Fotos ein zusätzliches Backup. «Alles zurücksetzen» löscht bewusst auch das Archiv und die Platzbibliothek.
+
+### Meine Golfplätze
+Unter Plätze den Tagesplatz und seine Abschläge (Course Rating, Slope, Par, Stroke Index) erfassen. Anschliessend «Aktuellen Platz speichern» wählen. Ein Golfplatz aus der Bibliothek kann für einen beliebigen Tag und für spätere Reisen wieder übernommen werden. Beim Laden werden nur der Platzname und die Abschlag-Ratings ersetzt; Datum, Spielplan, Schläge und Sonderwertungen bleiben erhalten. Die Abschläge müssen pro Spieler kontrolliert werden. Bei bereits erfassten Schlägen kann eine Änderung der Ratings Stableford-Punkte neu berechnen. Die Platzbibliothek ist unabhängig von der aktiven Reise und wird mit der Cloud synchronisiert.
+
+### Gastzugang (einmalige zusätzliche SQL-Einrichtung)
+1. Im bestehenden Supabase-Projekt SQL Editor > New query wählen.
+2. Inhalt der Datei cloud-gastzugang.sql einfügen und Run ausführen. Das Skript verändert keine bisherigen Daten oder Zugriffsregeln der privaten Tabelle. Es fügt ausschliesslich eine Lesefunktion hinzu, die bei gültigem zufälligem Freigabetoken den dafür veröffentlichten Ranglisten-Ausschnitt zurückgibt.
+3. Die sieben Website-Dateien nach GitHub hochladen und auf allen Geräten V8.0 öffnen. Persönlich in der Cloud angemeldet bleiben.
+4. In Rangliste unten «Live-Rangliste für Golfkollegen» öffnen. «Gastlink aktivieren» und die Freigabe bewusst bestätigen. Die URL enthält einen kryptografisch zufälligen 256-Bit-Token. Zuerst auf «Cloud synchronisiert» warten, danach «Link prüfen». Falls der Test erfolgreich ist, «Link teilen» wählen.
+5. Gäste öffnen den Link im Browser, ohne Konto. Sie können Gesamt- und Tageswertungen netto oder brutto und Sonderwertungen lesen. Die Seite aktualisiert sich im Vordergrund automatisch. Keine Score-Eingabe, keine Handicaps, keine Rohschläge, keine privaten Fotos, keine anderen Reisen oder Einstellungen.
+6. Jeder, der den Link besitzt, kann ihn weiterleiten und die freigegebenen Ergebnisse sehen. Der Gastlink kann deaktiviert werden. Beim Wechsel bzw. Archivieren einer Reise oder beim Backup-Import wird die Freigabe ebenfalls beendet. Die Sperrung wird erst mit einer erfolgreichen Cloud-Synchronisation wirksam. Eine erneute Aktivierung erzeugt einen neuen Link. Der Gastzugang funktioniert nur mit dem für diese Ausgabe vorkonfigurierten Projekt.
+
+Der Gastlink dient zum Lesen der aktuellen Reise; eine separate Anmeldung und eigene Score-Eingabe für Mitspieler bleibt ein späterer Ausbauschritt. Gäste bekommen keine persönlichen Anmeldedaten des Eigentümers. Die Gastfunktion, Archivierung, Platzübernahme und die Synchronisation wurden mit simuliertem Supabase-Server getestet. Die SQL-Ausführung in Harrys tatsächlichem Projekt und die Geräteprüfung müssen nach der Installation erfolgen. Vor dem Aktualisieren bitte Backup auf allen Geräten erstellen und anschliessend alle Geräte auf V8.0 bringen.
