@@ -14,10 +14,12 @@ body{background:#f5f6f8;color:#34465b}header{background:#e8eef5;color:#34465b;pa
 
 .auto-insert66{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.35}.auto-insert66 input{width:22px;min-height:auto;height:22px;flex:none}.saved-card{background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:10px;margin:12px 0}.saved-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:7px}.saved-hole-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.saved-hole-grid .saved-hole{display:flex;min-width:0;min-height:45px;padding:3px 0;align-items:center;justify-content:center;flex-direction:column;background:#f3f5f8;color:#63778b;border:1px solid #dfe5eb;border-radius:8px;font-size:14px}.saved-hole small{font-size:10px}.saved-hole strong{font-size:17px}.saved-hole-grid .done{background:#e2edf6;color:#304c65}.saved-hole-grid .selected{border:2px solid #526d8b;background:#f4f7fa}.saved-confirm{margin:8px 0 0;color:#285e44;font-size:13px;font-weight:750;overflow-wrap:anywhere}.commit66{width:100%;min-height:56px!important;margin-top:8px;font-size:18px!important;background:#526d8b;color:#fff}.native-actions .native-focus{width:auto}.native-summary{font-size:15px}.native-actions{grid-template-columns:1fr 1fr}.native-actions button{margin-top:5px}.native-score .saved-hole{cursor:pointer}
 @media(max-width:420px){.saved-hole-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.commit66{font-size:17px!important}.saved-hole-grid .saved-hole{min-height:44px}.voice-target select{font-size:15px!important}}
-</style><header><small>GOLF TRAVEL EDITION · V6.7</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
+
+.cloud-bar{display:block;margin-top:12px;font-size:13px;font-weight:650;min-height:35px;padding:7px 12px;border:1px solid #c9d6e2;border-radius:9px;background:#f4f7fa;color:#4c6379;text-align:left}.cloud-bar[data-tone=ok],.cloud-state[data-tone=ok]{color:#286448;background:#e6f2e9}.cloud-bar[data-tone=warn],.cloud-state[data-tone=warn]{color:#745016;background:#fff2d8}.cloud-state{font-size:15px;font-weight:650;padding:10px 12px;background:#eff3f7;border-radius:10px}.cloud-conflict{background:#fff9ee;border:1px solid #e5d4ad;padding:14px;border-radius:13px;margin-top:15px}.cloud-conflict[hidden],.cloud-conflict button[hidden]{display:none!important}.cloud-panel summary{cursor:pointer;font-weight:650;padding:10px 0}.cloud-panel input{font-size:16px}.cloud-panel h3{margin:0}.cloud-panel button{white-space:normal}.cloud-panel .muted{overflow-wrap:anywhere}@media print{#cloudBar,.cloud-panel{display:none!important}}
+</style><header><small>GOLF TRAVEL EDITION · V7.1 CLOUD</small><h1>Harry's Golftrip</h1><span id="summary"></span><button id="cloudBar" class="cloud-bar" type="button" onclick="cloudOpen()">Nur lokal gespeichert</button></header><main id="main"></main><nav id="nav"></nav><script>
 let I=[0,1,2,3,4],D=[0,1,2,3];const $=x=>document.getElementById(x),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fresh=()=>({names:['Harry','Spieler 2','Spieler 3','Spieler 4','Spieler 5'],days:D.map(i=>({date:'',course:'',a:'09:00',b:'09:10',pin:'',drive:'',pinDist:'',driveDist:'',photos:[]})),plan:[],scores:D.map(()=>I.map(()=>Array(18).fill('')))});let s=fresh(),tab=0,d=0,p=0;try{let x=JSON.parse(localStorage.getItem('golfpro26'));if(x&&x.names&&x.days&&x.plan)s=x}catch(e){}
-function save(){try{localStorage.setItem('golfpro26',JSON.stringify(s));if($('status'))$('status').textContent='Lokal gespeichert';return true}catch(e){if($('status'))$('status').textContent='Speicher voll oder nicht verfügbar';return false}}
+function save(){try{if(cloud.paused){if($('status'))$('status').textContent='Anderes Fenster aktiv. Bitte neu laden.';return false}let raw=JSON.stringify(s);localStorage.setItem('golfpro26',raw);cloudOnSave(raw);if($('status'))$('status').textContent='Lokal gespeichert';return true}catch(e){if($('status'))$('status').textContent='Speicher voll oder nicht verfügbar';return false}}
 function set(path,v){let o=s;for(let k of path.slice(0,-1))o=o[k];o[path[path.length-1]]=v;save()}
 function sizes(n){let k=Math.ceil(n/4);if(n===5)k=2;return Array.from({length:k},(_,i)=>Math.floor(n/k)+(i<n%k?1:0)).sort((a,b)=>a-b)}
 function time(i){return String(9+Math.floor(i*10/60)).padStart(2,'0')+':'+String(i*10%60).padStart(2,'0')}
@@ -32,8 +34,8 @@ function render(){let r=s.days[d],g=s.plan[d],h='';$('summary').textContent=I.le
 if(tab===1)h=scoreView();
 if(tab===2){let rank=golfRankRows();h=`<section><h2>Gesamtwertung · ${brutto?'Brutto':'Netto'}</h2><div class="rank-actions"><button onclick="brutto=!brutto;render()">${brutto?'Netto':'Brutto'} anzeigen</button><button onclick="shareRankingPdf()">PDF teilen / drucken</button><button class="print-button" onclick="saveRankingPdf()">PDF speichern unter …</button><button class="alt" onclick="downloadRankingPdf()">PDF herunterladen</button><button class="alt" onclick="window.print()">Browser-Druck</button></div><p class="muted screen-only" id="pdfstatus" role="status">PDF enthält die Gesamtwertung und alle Tageswertungen. Auf iPad und iPhone: „PDF teilen / drucken“ wählen, dann im Teilen-Menü „Drucken“ oder „In Dateien sichern“.</p><div class="scroll"><table><tr><th>Rang</th><th>Name</th>${D.map(i=>`<th>T${i+1}</th>`).join('')}<th>Total</th></tr>${rank.map(x=>`<tr><td>${golfRankPosition(rank,x)}</td><td>${N(x.i)}</td>${D.map(i=>`<td>${count(i,x.i)?total(i,x.i):'–'}</td>`).join('')}<td><b>${x.c?x.t:'–'}</b></td></tr>`).join('')}</table></div><p class="muted">Zwischenstand inklusive unvollständiger Runden.</p></section><section class="screen-only"><h2>Tageswertung</h2><p class="print-only">Tag ${d+1} · ${E(r.date)} · ${E(r.course||'Golfplatz offen')}</p>${days()}${I.slice().sort((a,b)=>total(d,b)-total(d,a)).map(i=>`<p>${N(i)}: <b>${count(d,i)?total(d,i)+' Punkte':'–'}</b> (${count(d,i)}/18)</p>`).join('')}</section><div class="print-only">${D.map(k=>{let rr=s.days[k], rows=I.map(i=>({i,t:total(k,i),c:count(k,i)})).sort((a,b)=>Number(b.c>0)-Number(a.c>0)||b.t-a.t);return `<section class="daily-print"><h2>Tageswertung ${k+1} · ${brutto?'Brutto':'Netto'}</h2><p>${E(rr.date)} · ${E(rr.course||'Golfplatz offen')}</p><table><thead><tr><th>Rang</th><th>Spieler</th><th>Löcher</th><th>Stableford-Punkte</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.c?rows.findIndex(y=>y.c&&y.t===x.t)+1:'–'}</td><td>${N(x.i)}</td><td>${x.c}/18</td><td>${x.c?x.t:'–'}</td></tr>`).join('')}</tbody></table></section>`}).join('')}</div>`}
 if(tab===3)h=`<section><h2>Challenges</h2>${days()}<h3>Nearest to Pin</h3>${winner('pin')}${field('Meter',['days',d,'pinDist'],r.pinDist,'number')}<h3>Longest Drive</h3>${winner('drive')}${field('Meter',['days',d,'driveDist'],r.driveDist,'number')}</section><section><h2>Fotos des Tages</h2><input type="file" accept="image/*" multiple onchange="photos(this)"><div class="grid">${r.photos.map((x,i)=>`<div><img src="${E(x)}"><button class="alt" onclick="if(confirm('Foto entfernen?')){s.days[d].photos.splice(${i},1);render()}">Entfernen</button></div>`).join('')}</div></section>`;
-if(tab===4)h=`<section><h2>Reisegrösse</h2><div class="grid"><div><label>Anzahl Spieler</label><input id="numPlayers" type="number" min="2" max="24" value="${I.length}"></div><div><label>Anzahl Tage</label><input id="numDays" type="number" min="1" max="21" value="${D.length}"></div></div><p><button onclick="resize()">Übernehmen & Flights berechnen</button></p></section><section><h2>Spieler</h2><div class="grid">${I.map(i=>field('Spieler '+(i+1),['names',i],s.names[i])+field('Handicap Index (Plus-HCP negativ eingeben)',['hcp',i],s.hcp[i],'number')).join('')}</div></section><section><h2>Reiseplanung</h2>${D.map(i=>`<h3>Tag ${i+1}</h3><div class="grid">${field('Datum',['days',i,'date'],s.days[i].date,'date')}${field('Golfplatz',['days',i,'course'],s.days[i].course)}${''}</div>`).join('')}</section><section><h2>Backup</h2><div class="bulk-actions"><button onclick="backup()">Speichern unter …</button><button class="alt" onclick="shareBackup()">Datei teilen</button><button class="alt" onclick="downloadBackup()">Download</button></div><p class="muted" id="backupstatus" role="status">Wähle auf dem iPhone im Teilen-Menü „In Dateien sichern“. Auf anderen Browsern ggf. den Speicherort in den Download-Einstellungen wählen.</p><label>Backup importieren (ersetzt Daten)</label><input type="file" accept=".json" onchange="restore(this)"></section><section class="reset-section"><h2>Neue Reise beginnen</h2><p>Alle Spieler, Plätze, bisherigen Ergebnisse und Fotos auf diesem Gerät löschen. Sichere vorher ein Backup.</p><button class="danger" onclick="resetAll()">Alles zurücksetzen</button></section>`;if(tab===5)h=courseView();$('main').innerHTML=h+'<p class="muted" id="status"></p>';save()}
-function score(k,e){if(e.value!==''&&(!Number.isInteger(Number(e.value))||Number(e.value)<0||Number(e.value)>20)){e.value=s.scores[d][p][k];return}set(['scores',d,p,k],e.value);$('sum').textContent=total(d,p)+' Punkte'}async function photos(input){let day=d;for(let f of input.files){try{let u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();let c=document.createElement('canvas'),z=Math.min(1,700/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);s.days[day].photos.push(c.toDataURL('image/jpeg',.65));if(!save()){s.days[day].photos.pop();alert('Speicher voll');break}}catch(e){alert('Foto nicht lesbar')}}render()}async function restore(input){try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.names)||x.names.length<2||x.names.length>24||!Array.isArray(x.days)||x.days.length<1||x.days.length>21||x.plan.length!==x.days.length||!x.plan.every(g=>Array.isArray(g)&&(typeof g[0]==='number'?x.names.length===5&&g.length===2&&new Set(g).size===2&&g.every(i=>Number.isInteger(i)&&i>=0&&i<5):g.every(f=>Array.isArray(f)&&f.length>=2&&f.length<=4)&&g.flat().length===x.names.length&&new Set(g.flat()).size===x.names.length&&g.flat().every(i=>Number.isInteger(i)&&i>=0&&i<x.names.length)))||x.scores.length!==x.days.length||!x.scores.every(a=>a.length===x.names.length&&a.every(b=>b.length===18&&b.every(v=>v===''||Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=20)))||!x.days.every(a=>Array.isArray(a.photos)))throw Error();if(confirm('Daten ersetzen?')){importSequence++;scoreDraft=null;stopSpeech();s=x;migrate();render()}}catch(e){alert('Ungültiges Backup')}}
+if(tab===4)h=cloudPanel()+`<section><h2>Reisegrösse</h2><div class="grid"><div><label>Anzahl Spieler</label><input id="numPlayers" type="number" min="2" max="24" value="${I.length}"></div><div><label>Anzahl Tage</label><input id="numDays" type="number" min="1" max="21" value="${D.length}"></div></div><p><button onclick="resize()">Übernehmen & Flights berechnen</button></p></section><section><h2>Spieler</h2><div class="grid">${I.map(i=>field('Spieler '+(i+1),['names',i],s.names[i])+field('Handicap Index (Plus-HCP negativ eingeben)',['hcp',i],s.hcp[i],'number')).join('')}</div></section><section><h2>Reiseplanung</h2>${D.map(i=>`<h3>Tag ${i+1}</h3><div class="grid">${field('Datum',['days',i,'date'],s.days[i].date,'date')}${field('Golfplatz',['days',i,'course'],s.days[i].course)}${''}</div>`).join('')}</section><section><h2>Backup</h2><div class="bulk-actions"><button onclick="backup()">Speichern unter …</button><button class="alt" onclick="shareBackup()">Datei teilen</button><button class="alt" onclick="downloadBackup()">Download</button></div><p class="muted" id="backupstatus" role="status">Wähle auf dem iPhone im Teilen-Menü „In Dateien sichern“. Auf anderen Browsern ggf. den Speicherort in den Download-Einstellungen wählen.</p><label>Backup importieren (ersetzt Daten)</label><input type="file" accept=".json" onchange="restore(this)"></section><section class="reset-section"><h2>Neue Reise beginnen</h2><p>Alle Spieler, Plätze, bisherigen Ergebnisse und Fotos auf diesem Gerät löschen. Sichere vorher ein Backup.</p><button class="danger" onclick="resetAll()">Alles zurücksetzen</button></section>`;if(tab===5)h=courseView();$('main').innerHTML=h+'<p class="muted" id="status"></p>';save();cloudPaint()}
+function score(k,e){if(e.value!==''&&(!Number.isInteger(Number(e.value))||Number(e.value)<0||Number(e.value)>20)){e.value=s.scores[d][p][k];return}set(['scores',d,p,k],e.value);$('sum').textContent=total(d,p)+' Punkte'}async function photosLocal(input){let day=d;for(let f of input.files){try{let u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();let c=document.createElement('canvas'),z=Math.min(1,700/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);s.days[day].photos.push(c.toDataURL('image/jpeg',.65));if(!save()){s.days[day].photos.pop();alert('Speicher voll');break}}catch(e){alert('Foto nicht lesbar')}}render()}async function restoreLocal(input){try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.names)||x.names.length<2||x.names.length>24||!Array.isArray(x.days)||x.days.length<1||x.days.length>21||x.plan.length!==x.days.length||!x.plan.every(g=>Array.isArray(g)&&(typeof g[0]==='number'?x.names.length===5&&g.length===2&&new Set(g).size===2&&g.every(i=>Number.isInteger(i)&&i>=0&&i<5):g.every(f=>Array.isArray(f)&&f.length>=2&&f.length<=4)&&g.flat().length===x.names.length&&new Set(g.flat()).size===x.names.length&&g.flat().every(i=>Number.isInteger(i)&&i>=0&&i<x.names.length)))||x.scores.length!==x.days.length||!x.scores.every(a=>a.length===x.names.length&&a.every(b=>b.length===18&&b.every(v=>v===''||Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=20)))||!x.days.every(a=>Array.isArray(a.photos)))throw Error();if(confirm('Daten ersetzen?')){importSequence++;scoreDraft=null;stopSpeech();s=x;migrate();render()}}catch(e){alert('Ungültiges Backup')}}
 let brutto=false,tee=0;
 /* V6.7: real, offline A4 PDF report; no print dialog, network or external library needed. */
 const PDF67W=841.89,PDF67H=595.28,PDF67M=36,PDF67TW=PDF67W-2*PDF67M;
@@ -181,7 +183,7 @@ function stroke(k,e){let v=e.value.trim().toUpperCase();if(v!==''&&v!=='X'&&(!/^
 function scoreView(){let r=s.days[d],t=T(d,p),hc=handicap(d,p);return `<section><h2>Scorekarte</h2>${days()}<p>${E(r.course||'Golfplatz offen')}</p><label>Spieler</label><select onchange="p=Number(this.value);render()">${I.map(i=>`<option value="${i}" ${i===p?'selected':''}>${N(i)}</option>`).join('')}</select><label>Abschlag</label><select onchange="set(['days',d,'choice',p],Number(this.value));render()">${r.tees.map((t,i)=>`<option value="${i}" ${i===r.choice[p]?'selected':''}>${E(t.name)}</option>`).join('')}</select><p>Course Handicap: <b>${hc??'Daten fehlen'}</b> · 100% Vorgabe</p><p>Netto: <b>${Array.from({length:18},(_,k)=>points(d,p,k)).reduce((a,b)=>a+(b??0),0)}</b> · Brutto: <b>${Array.from({length:18},(_,k)=>points(d,p,k,true)).reduce((a,b)=>a+(b??0),0)}</b></p>${scoreTools()}<div class="scroll"><table><tr><th>Loch</th><th>Par</th><th>SI</th><th>Schläge</th><th>Netto</th><th>Brutto</th></tr>${t.par.map((v,k)=>`<tr><td>${k+1}</td><td>${E(v)}</td><td>${E(t.si[k])}</td><td><input value="${E(s.strokes[d][p][k])}" onchange="stroke(${k},this)"></td><td>${points(d,p,k)??'–'}</td><td>${points(d,p,k,true)??'–'}</td></tr>`).join('')}</table></div><p class="muted">X = Loch gestrichen. Alte manuelle Nettopunkte bleiben erhalten, bis Schläge eingegeben werden.</p></section>`}
 function courseView(){let r=s.days[d];tee=Math.min(tee,r.tees.length-1);let t=r.tees[tee];return `<section><h2>Golfplatz & Abschläge</h2>${days()}${field('Golfplatz',['days',d,'course'],r.course)}<label>Abschlag / Rating-Satz</label><select onchange="tee=Number(this.value);render()">${r.tees.map((x,i)=>`<option value="${i}" ${i===tee?'selected':''}>${E(x.name)}</option>`).join('')}</select><p><button onclick="s.days[d].tees.push(newTee());tee=s.days[d].tees.length-1;render()">Abschlag hinzufügen</button></p><div class="grid">${field('Bezeichnung (z.B. Gelb Herren)',['days',d,'tees',tee,'name'],t.name)}${field('Course Rating',['days',d,'tees',tee,'cr'],t.cr,'number')}${field('Slope Rating',['days',d,'tees',tee,'slope'],t.slope,'number')}</div><label>Platz-Scorekarte automatisch einlesen (Foto oder PDF)</label><input type="file" accept="image/*,application/pdf" onchange="importCourse(this)"><p id="ocrstatus" class="muted">Internetverbindung für Texterkennung erforderlich. Bild wird nicht gespeichert.</p><button onclick="oberkirch()">Beispiel Oberkirch übernehmen</button><p class="muted">Par und Index nach Import kontrollieren. Course Rating und Slope separat eingeben.</p><table><tr><th>Loch</th><th>Par</th><th>Stroke Index</th></tr>${t.par.map((v,k)=>`<tr><td>${k+1}</td>${['par','si'].map(key=>`<td><input type="number" value="${E(t[key][k])}" onchange="set(['days',d,'tees',tee,'${key}',${k}],this.value)"></td>`).join('')}</tr>`).join('')}</table><button onclick="render()">Daten prüfen</button><p>${valid(t)?'Rating-Daten vollständig':'Course Rating, Slope, Par und eindeutige Stroke Indices 1–18 erforderlich.'}</p><label>Abschlag auf anderen Tag kopieren</label><select id="copyday">${D.filter(i=>i!==d).map(i=>`<option value="${i}">Tag ${i+1}</option>`).join('')}</select><button onclick="copyTee()">Kopieren</button></section>`}
 function copyTee(){let j=Number($('copyday').value);if(j===d||!s.days[j])return;s.days[j].tees.push(JSON.parse(JSON.stringify(s.days[d].tees[tee])));if(!s.days[j].course)s.days[j].course=s.days[d].course;save();alert('Abschlag kopiert')}
-async function cardPhoto(input,course){let j=d,i=course?tee:p;try{let f=input.files[0];if(!f)return;let u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();let c=document.createElement('canvas'),z=Math.min(1,1600/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let obj=course?s.days[j].tees[i]:s.cards[j],key=course?'photo':i,old=obj[key];obj[key]=c.toDataURL('image/jpeg',.8);if(!save()){obj[key]=old;alert('Speicher voll')}render()}catch(e){alert('Foto nicht lesbar')}}
+async function cardPhotoLocal(input,course){let j=d,i=course?tee:p;try{let f=input.files[0];if(!f)return;let u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();let c=document.createElement('canvas'),z=Math.min(1,1600/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let obj=course?s.days[j].tees[i]:s.cards[j],key=course?'photo':i,old=obj[key];obj[key]=c.toDataURL('image/jpeg',.8);if(!save()){obj[key]=old;alert('Speicher voll')}render()}catch(e){alert('Foto nicht lesbar')}}
 
 /* V6.3: backup, reset, score import */
 let scoreDraft=null, speechSession=null, importSequence=0;
@@ -212,7 +214,7 @@ async function shareBackup(file=backupFile()){
  catch(e){backupStatus(e.name==='AbortError'?'Teilen abgebrochen.':'Teilen nicht möglich. Bitte „Download“ wählen.')}
 }
 function resetAll(){
- if(!confirm('Wirklich ALLE Golftrip-Daten zurücksetzen? Spieler, Handicaps, Golftage, Plätze, Scores, Fotos und Challenges werden auf diesem Gerät gelöscht. Ein gespeichertes Backup bleibt erhalten.'))return;
+ if(!confirm('Wirklich ALLE Golftrip-Daten zurücksetzen? Spieler, Handicaps, Golftage, Plätze, Scores, Fotos und Challenges werden gelöscht.'+(cloud.session?' Der leere Stand wird bei der nächsten erfolgreichen Synchronisation auch auf deine anderen Geräte übertragen.':'')+' Ein gespeichertes Backup bleibt erhalten.'))return;
  if(!confirm('Letzte Bestätigung: Ohne Backup lassen sich die gelöschten Daten nicht wiederherstellen. Jetzt alles zurücksetzen?'))return;
  importSequence++;scoreDraft=null;stopSpeech();
  try{localStorage.removeItem('golfpro26')}catch(e){alert('Lokaler Speicher kann nicht gelöscht werden.');return}
@@ -537,7 +539,7 @@ function finishSpeech(){if(speechSession){try{speechSession._golfEnding?.();spee
 function useChoices(q){q.source='photo';q.values=Array(18).fill('');q.choices=scoreRows(q.raw);q.message=q.choices.length?'Zeile mit den Schlägen auswählen. Loch-Zuordnung und Werte kontrollieren.':'Keine vollständige 9- oder 18-Loch-Zeile erkannt. Erkannten Text korrigieren oder die Schlagzeile separat fotografieren.';if(q.choices.length===1&&q.choices[0].values.length===18){q.values=q.choices[0].values.slice();q.message='Eine 18-Loch-Zeile erkannt. Bitte prüfen, ob sie zu diesem Spieler gehört.'}}
 function reparseOCR(){let q=currentDraft();useChoices(q);render()}
 function selectScoreRow(){let q=currentDraft(),v=$('scoreRow').value;if(v==='')return draftMessage('Bitte zuerst eine Zahlenzeile auswählen.');let row=q.choices[Number(v)];if(!row)return;let start=row.values.length===18?1:(q.ocrStart||1);if(start+row.values.length>19)return draftMessage('Zu viele Werte für das gewählte Startloch.');let a=Array(18).fill('');q.source='photo';row.values.forEach((x,i)=>a[start+i-1]=x);q.values=a;q.message='Zeile für Loch '+start+' bis '+(start+row.values.length-1)+' zur Kontrolle übernommen.';render()}
-async function importPlayedCard(input){
+async function importPlayedCardLocal(input){
  let f=input.files[0];if(!f)return;let q=currentDraft(),request=++importSequence,worker;stopSpeech();
  q.busy=true;q.message='Texterkennung lädt …';render();
  const active=()=>request===importSequence&&q===scoreDraft&&q.state===s&&q.day===d&&q.player===p&&tab===1;
@@ -590,12 +592,277 @@ function applyScoreDraft(fromDictation=false){
 }
 function discardScoreDraft(){importSequence++;let old=currentDraft();stopSpeech();scoreDraft=null;let q=currentDraft();q.start=old.start;q.end=old.end;q.mode=old.mode;q.lang=old.lang;q.message='Vorschlag verworfen.';render()}
 
-migrate();if(s.plan.length===D.length)render();else generate();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
 
 function parseRows(text){let lines=text.split(/\n/), result={};for(let key of ['si','par']){let rx=key==='si'?/\b(?:index|hcp|handicap|stroke\s*index)\b/i:/\bpar\b/i;for(let l of lines){let m=l.match(rx);if(!m)continue;let nums=l.slice(m.index+m[0].length).match(/\b\d{1,2}\b/g)?.map(Number)||[];let candidates=[nums,nums.filter(x=>key==='par'?x>=3&&x<=6:x>=1&&x<=18)];for(let a of candidates){if(a.length===18&&(key==='par'?a.every(x=>x>=3&&x<=6):new Set(a).size===18&&a.every(x=>x>=1&&x<=18))){result[key]=a;break}}if(result[key])break}}return result}
 function applyCourse(t,a){if(a.par)t.par=a.par.map(String);if(a.si)t.si=a.si.map(String);t.photo='';save();render()}
 function oberkirch(){if(!confirm('Par und Index durch Oberkirch ersetzen?'))return;let r=s.days[d];r.course='Golfpark Oberkirch';applyCourse(r.tees[tee],{par:[4,4,4,4,4,4,3,5,3,5,3,5,4,4,3,4,4,4],si:[11,1,17,7,3,5,15,9,13,6,12,2,4,8,14,16,18,10]})}
 let ocrLoading;
 function loadOCR(){if(window.Tesseract)return Promise.resolve();if(ocrLoading)return ocrLoading;ocrLoading=new Promise((resolve,reject)=>{let a=document.createElement('script'),timer=setTimeout(()=>{a.remove();reject(Error('Timeout'))},20000);a.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';a.onload=()=>{clearTimeout(timer);window.Tesseract?resolve():reject(Error('OCR unavailable'))};a.onerror=()=>{clearTimeout(timer);a.remove();reject(Error('OCR unavailable'))};document.head.append(a)}).catch(e=>{ocrLoading=null;throw e});return ocrLoading}
-async function importCourse(input){let f=input.files[0],t=s.days[d].tees[tee],status=$('ocrstatus');if(!f)return;let worker;try{status.textContent='Texterkennung wird geladen …';await loadOCR();worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='Erkennung: '+Math.round(m.progress*100)+' %'}});let images=[f];if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){let pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';let pdf=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;images=[];for(let i=1;i<=Math.min(pdf.numPages,4);i++){let page=await pdf.getPage(i),v=page.getViewport({scale:2}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await page.render({canvasContext:c.getContext('2d'),viewport:v}).promise;images.push(c)}}let a={};for(let im of images){let res=await worker.recognize(im);Object.assign(a,parseRows(res.data.text));if(a.par&&a.si)break}if(!a.par&&!a.si){status.textContent='Keine vollständigen Zeilen erkannt. Bitte Bild auf die Tabelle zuschneiden oder Werte manuell eingeben.';return}if(confirm('Erkannte Werte übernehmen: '+[a.par?'Par':'',a.si?'Stroke Index':''].filter(Boolean).join(' und ')+'?')){applyCourse(t,a);alert(a.par&&a.si?'Beide Zeilen übernommen. Bitte kontrollieren.':'Teilimport: fehlende Zeile bitte manuell ergänzen.')}}catch(e){status.textContent='Import fehlgeschlagen. Internetverbindung und Dateiformat prüfen.'}finally{if(worker)await worker.terminate();input.value=''}}
+async function importCourseLocal(input){let f=input.files[0],t=s.days[d].tees[tee],status=$('ocrstatus');if(!f)return;let worker;try{status.textContent='Texterkennung wird geladen …';await loadOCR();worker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text')status.textContent='Erkennung: '+Math.round(m.progress*100)+' %'}});let images=[f];if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){let pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';let pdf=await pdfjs.getDocument({data:await f.arrayBuffer()}).promise;images=[];for(let i=1;i<=Math.min(pdf.numPages,4);i++){let page=await pdf.getPage(i),v=page.getViewport({scale:2}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await page.render({canvasContext:c.getContext('2d'),viewport:v}).promise;images.push(c)}}let a={};for(let im of images){let res=await worker.recognize(im);Object.assign(a,parseRows(res.data.text));if(a.par&&a.si)break}if(!a.par&&!a.si){status.textContent='Keine vollständigen Zeilen erkannt. Bitte Bild auf die Tabelle zuschneiden oder Werte manuell eingeben.';return}if(confirm('Erkannte Werte übernehmen: '+[a.par?'Par':'',a.si?'Stroke Index':''].filter(Boolean).join(' und ')+'?')){applyCourse(t,a);alert(a.par&&a.si?'Beide Zeilen übernommen. Bitte kontrollieren.':'Teilimport: fehlende Zeile bitte manuell ergänzen.')}}catch(e){status.textContent='Import fehlgeschlagen. Internetverbindung und Dateiformat prüfen.'}finally{if(worker)await worker.terminate();input.value=''}}
+/* Harry's Golftrip V7.0: offline-first private cloud.
+   No admin/secret key, no extra runtime dependency. */
+const CLOUD_DEFAULT={"url":"https://wrrwcuurjrnmilfghncw.supabase.co","key":"sb_publishable_SqoA1IrJGvSxSHz5zLyIXw_kVYXOAr-"}; // Optional: only project URL and publishable key.
+const CLOUD_KEYS={config:'golftrip7-cloud-config',session:'golftrip7-cloud-session',meta:'golftrip7-cloud-meta'};
+function cloudLoad(key){try{return JSON.parse(localStorage.getItem(key))}catch(e){return null}}
+function cloudStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function cloudRemove(key){try{localStorage.removeItem(key)}catch(e){}}
+function cloudConfigValid(url,key){
+ if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url))return false;
+ if(/^sb_publishable_[A-Za-z0-9_-]+$/.test(key))return true;
+ // Legacy public anon JWT only; reject administrative / service-role keys.
+ try{let parts=key.split('.');return parts.length===3&&JSON.parse(atob(parts[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}
+}
+const cloud={cfg:cloudLoad(CLOUD_KEYS.config)||CLOUD_DEFAULT,session:null,meta:null,ready:false,busy:false,paused:false,timer:null,again:false,pending:null,raw:null,status:'Nur lokal gespeichert',tone:'local',holds:0};
+if(!cloudConfigValid(cloud.cfg.url,cloud.cfg.key))cloud.cfg=CLOUD_DEFAULT;
+cloud.session=cloudLoad(CLOUD_KEYS.session);
+if(!cloud.session||cloud.session.url!==cloud.cfg.url||!cloud.session.access_token||!cloud.session.refresh_token||!cloud.session.uid)cloud.session=null;
+cloud.meta=cloudLoad(CLOUD_KEYS.meta);
+function cloudScopedMeta(){let m=cloud.meta;return cloud.session&&m&&m.url===cloud.cfg.url&&m.uid===cloud.session.uid&&Number.isSafeInteger(m.rev)&&typeof m.hash==='string'?m:null}
+function cloudSetStatus(msg,tone='local'){
+ cloud.status=msg;cloud.tone=tone;cloudPaint();
+}
+function cloudTime(x){try{return x?new Date(x).toLocaleString('de-CH'):'noch nie'}catch(e){return 'unbekannt'}}
+function cloudPaint(){
+ let bar=$('cloudBar');if(bar){bar.textContent=cloud.status;bar.dataset&&(bar.dataset.tone=cloud.tone)}
+ let el=$('cloudStatus');if(el){el.textContent=cloud.status;el.dataset&&(el.dataset.tone=cloud.tone)}
+ let last=$('cloudLast');if(last){let m=cloudScopedMeta();last.textContent='Letzte bestätigte Synchronisation: '+cloudTime(m?.checked)}
+ let pending=$('cloudConflict');if(pending)pending.hidden=!cloud.pending;
+ let info=$('cloudConflictInfo');if(info&&cloud.pending)info.textContent=cloud.pending.row?'Cloud-Version vom '+cloudTime(cloud.pending.row.updated_at)+'. Wähle bewusst, welchen Stand du behalten willst.':'Noch keine Reise in der Cloud. Übernimm zuerst die Daten von deinem Hauptgerät.';
+ let useCloud=$('cloudUseRemote');if(useCloud)useCloud.hidden=!cloud.pending?.row;
+ let saveRemote=$('cloudSaveRemote');if(saveRemote)saveRemote.hidden=!cloud.pending?.row;
+}
+function cloudOpen(){stopSpeech();tab=4;render()}
+function cloudPanel(){
+ const signed=!!cloud.session,configured=!!cloud.cfg.url;
+ return `<section class="cloud-panel"><h2>Cloud-Synchronisation</h2><p id="cloudStatus" class="cloud-state" role="status" data-tone="${E(cloud.tone)}">${E(cloud.status)}</p><p id="cloudLast" class="muted">Letzte bestätigte Synchronisation: ${E(cloudTime(cloudScopedMeta()?.checked))}</p>`+
+ (signed?`<p>Angemeldet: <b>${E(cloud.session.email)}</b></p><div class="bulk-actions"><button onclick="cloudSync(true)">Jetzt synchronisieren</button><button class="alt" onclick="cloudSignOut()">Abmelden</button></div><p class="muted">Änderungen werden auf diesem Gerät gespeichert und bei Internetverbindung automatisch abgeglichen. Bei unterschiedlichen Änderungen wird nichts ungefragt überschrieben.</p>`:
+ `<details ${configured?'':'open'}><summary>Cloud-Verbindung einrichten</summary><label for="cloudUrl">Supabase Project URL</label><input id="cloudUrl" type="url" autocapitalize="none" spellcheck="false" value="${E(cloud.cfg.url)}" placeholder="https://… .supabase.co"><label for="cloudKey">Publishable key (öffentlich; kein Secret Key)</label><input id="cloudKey" autocapitalize="none" spellcheck="false" value="${E(cloud.cfg.key)}" placeholder="sb_publishable_…"><button style="margin-top:10px" onclick="cloudSaveConfig()">Verbindung speichern</button><p class="muted">Einmalig nach der Einrichtung des eigenen Supabase-Projekts. Die Zugangsdaten der App sind davon getrennt.</p></details>`+
+ (configured?`<label for="cloudEmail">E-Mail-Adresse</label><input id="cloudEmail" type="email" autocomplete="username" autocapitalize="none"><label for="cloudPwd">Passwort</label><input id="cloudPwd" type="password" autocomplete="current-password"><button style="margin-top:10px" onclick="cloudSignIn()">Anmelden</button><p class="muted">Auf allen Geräten denselben persönlichen Benutzer verwenden.</p>`:'<p class="muted">Die App funktioniert bis zur Cloud-Einrichtung wie bisher offline.</p>'))+
+ `<div id="cloudConflict" class="cloud-conflict" ${cloud.pending?'':'hidden'}><h3>Stand auswählen</h3><p id="cloudConflictInfo">${cloud.pending?.row?'Cloud-Version vom '+E(cloudTime(cloud.pending.row.updated_at))+'.':'Noch keine Reise in der Cloud.'}</p><div class="bulk-actions"><button id="cloudUseRemote" onclick="cloudResolve('remote')" ${cloud.pending?.row?'':'hidden'}>Cloud-Stand laden</button><button onclick="cloudResolve('local')">Dieses Gerät übernehmen</button></div><div class="bulk-actions"><button class="alt" onclick="downloadBackup()">Lokales Backup</button><button class="alt" id="cloudSaveRemote" onclick="cloudBackupRemote()" ${cloud.pending?.row?'':'hidden'}>Cloud-Backup</button></div><p class="muted">Nur bei der ersten Verbindung oder wenn zwei Geräte unterschiedliche Änderungen haben. Sichere bei Bedarf beide Stände vor der Auswahl.</p></div></section>`;
+}
+function cloudSaveConfig(){
+ if(cloud.busy||cloud.session)return;
+ let url=$('cloudUrl').value.trim().replace(/\/+$/,''),key=$('cloudKey').value.trim();
+ if(!cloudConfigValid(url,key)){cloudSetStatus('Bitte die Project URL und den öffentlichen Publishable key eingeben. Secret- und Service-Role-Schlüssel sind nicht erlaubt.','warn');return}
+ if(!cloudStore(CLOUD_KEYS.config,{url,key})){cloudSetStatus('Verbindung konnte lokal nicht gespeichert werden.','warn');return}
+ cloud.cfg={url,key};cloud.pending=null;cloudSetStatus('Verbindung eingerichtet. Bitte anmelden.');render();
+}
+class CloudError extends Error{constructor(status,message){super(message);this.status=status}}
+async function cloudRequest(path,{method='GET',body,token,prefer}={}){
+ const cfg=cloud.cfg,headers={apikey:cfg.key,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ if(prefer)headers.Prefer=prefer;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{
+  const response=await fetch(cfg.url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});
+  let raw=await response.text(),value=null;
+  if(raw){try{value=JSON.parse(raw)}catch(e){throw new CloudError(response.status,'Antwort nicht lesbar')}}
+  if(!response.ok)throw new CloudError(response.status,value?.msg||value?.message||value?.error_description||'Cloud-Fehler');
+  return value;
+ }finally{clearTimeout(timer)}
+}
+function cloudSaveSession(result){
+ let u=result?.user;
+ if(!result?.access_token||!result?.refresh_token||!u?.id||!u?.email)throw new Error('Anmeldung unvollständig');
+ let session={url:cloud.cfg.url,uid:u.id,email:u.email,access_token:result.access_token,refresh_token:result.refresh_token,expires_at:Number(result.expires_at)||Math.floor(Date.now()/1000)+Number(result.expires_in||3600)};
+ if(!cloudStore(CLOUD_KEYS.session,session))throw new Error('Anmeldung kann nicht lokal gespeichert werden');
+ cloud.session=session;
+}
+async function cloudSignIn(){
+ if(cloud.busy||cloud.session||!cloud.cfg.url)return;
+ let email=$('cloudEmail').value.trim(),password=$('cloudPwd').value;
+ if(!email||!password){cloudSetStatus('Bitte E-Mail-Adresse und Passwort eingeben.','warn');return}
+ cloud.busy=true;cloudSetStatus('Anmeldung läuft …','sync');
+ try{
+  let result=await cloudRequest('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
+  cloudSaveSession(result);cloud.pending=null;$('cloudPwd').value='';cloudSetStatus('Angemeldet. Reise wird geprüft …','sync');render();
+ }catch(e){cloudSetStatus(e.status===400||e.status===401?'Anmeldung fehlgeschlagen. E-Mail und Passwort prüfen.':'Verbindung oder Anmeldung fehlgeschlagen. Bitte erneut versuchen.','warn')}
+ finally{cloud.busy=false}
+ if(cloud.session)await cloudSync(true);
+}
+async function cloudToken(force=false){
+ let session=cloud.session;if(!session)throw new CloudError(401,'Nicht angemeldet');
+ // If another tab on this very device already refreshed our login, reuse it.
+ let saved=cloudLoad(CLOUD_KEYS.session);
+ if(saved?.url===session.url&&saved?.uid===session.uid&&saved.refresh_token!==session.refresh_token){session=saved;cloud.session=saved}
+ if(!force&&session.expires_at-Date.now()/1000>90)return session.access_token;
+ try{
+  let result=await cloudRequest('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:session.refresh_token}});
+  if(result?.user?.id!==session.uid)throw new Error('Benutzerwechsel');
+  cloudSaveSession(result);return cloud.session.access_token;
+ }catch(e){
+  if(e.status===400||e.status===401){cloudRemove(CLOUD_KEYS.session);cloud.session=null;cloud.pending=null;cloudSetStatus('Bitte erneut anmelden. Deine lokalen Daten bleiben erhalten.','warn');render()}
+  throw e;
+ }
+}
+async function cloudApi(path,options={}){
+ let token=await cloudToken();
+ try{return await cloudRequest(path,{...options,token})}catch(e){if(e.status!==401||!cloud.session)throw e;return await cloudRequest(path,{...options,token:await cloudToken(true)})}
+}
+function cloudPath(query=''){return '/rest/v1/golftrip_state?user_id=eq.'+encodeURIComponent(cloud.session.uid)+query}
+async function cloudHead(){let list=await cloudApi(cloudPath('&select=revision,updated_at'));if(!Array.isArray(list))throw new Error('Ungültige Antwort');return list[0]||null}
+async function cloudRead(){let list=await cloudApi(cloudPath('&select=revision,updated_at,data'));if(!Array.isArray(list))throw new Error('Ungültige Antwort');return list[0]||null}
+async function cloudWrite(data,expected){
+ if(cloud.paused)throw new Error('Anderes Fenster aktiv');
+ try{
+  let list=expected===null?
+    await cloudApi('/rest/v1/golftrip_state?select=revision,updated_at',{method:'POST',body:{user_id:cloud.session.uid,data},prefer:'return=representation'}):
+    await cloudApi(cloudPath('&revision=eq.'+encodeURIComponent(expected)+'&select=revision,updated_at'),{method:'PATCH',body:{data},prefer:'return=representation'});
+  if(!Array.isArray(list)||!list.length)return null;return list[0];
+ }catch(e){if(e.status===409)return null;throw e}
+}
+function cloudCanonical(value){
+ if(Array.isArray(value))return '['+value.map(cloudCanonical).join(',')+']';
+ if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+cloudCanonical(value[k])).join(',')+'}';
+ return JSON.stringify(value);
+}
+async function cloudHash(value){
+ let bytes=new TextEncoder().encode(cloudCanonical(value));
+ let digest=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function cloudValidate(data){
+ if(!data||!Array.isArray(data.names)||!Array.isArray(data.days)||!Array.isArray(data.plan)||!Array.isArray(data.scores)||!Array.isArray(data.strokes)||!Array.isArray(data.hcp))return false;
+ let n=data.names.length,m=data.days.length;
+ if(n<2||n>24||m<1||m>21||data.hcp.length!==n||data.plan.length!==m||data.scores.length!==m||data.strokes.length!==m)return false;
+ if(!data.names.every(x=>typeof x==='string'))return false;
+ for(let k=0;k<m;k++){
+  let day=data.days[k],plan=data.plan[k];
+  if(!day||!Array.isArray(day.photos)||!Array.isArray(day.tees)||!day.tees.length||!Array.isArray(day.choice)||!day.tees.every(t=>t&&Array.isArray(t.par)&&t.par.length===18&&Array.isArray(t.si)&&t.si.length===18))return false;
+  if(!Array.isArray(plan)||!plan.every(f=>Array.isArray(f)&&f.length>=2&&f.length<=4))return false;
+  let flat=plan.flat();if(flat.length!==n||new Set(flat).size!==n||!flat.every(i=>Number.isInteger(i)&&i>=0&&i<n))return false;
+  if(![data.scores[k],data.strokes[k]].every(a=>Array.isArray(a)&&a.length===n&&a.every(r=>Array.isArray(r)&&r.length===18)))return false;
+ }
+ return true;
+}
+function cloudMark(row,hash){
+ let meta={url:cloud.cfg.url,uid:cloud.session.uid,rev:Number(row.revision),hash,checked:new Date().toISOString(),updated:row.updated_at};
+ if(!Number.isSafeInteger(meta.rev)||!cloudStore(CLOUD_KEYS.meta,meta)){cloudSetStatus('Cloud gespeichert, lokaler Synchronisationsnachweis fehlgeschlagen. Bitte Speicher prüfen.','warn');return false}
+ cloud.meta=meta;cloud.pending=null;if(cloud.paused){cloudSetStatus('Anderes Fenster aktiv · bitte neu laden','warn');return false}cloudSetStatus('Cloud synchronisiert · '+cloudTime(meta.checked),'ok');return true;
+}
+function cloudWaitForChoice(row){
+ cloud.pending={row};cloudSetStatus(row?'Unterschiedliche Datenstände · Auswahl nötig':'Erste Verbindung · Hauptgerät auswählen','warn');
+}
+function cloudEditing(){
+ const el=document.activeElement;
+ return cloud.holds>0||!!speechSession||!!(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))||!!(tab===1&&scoreDraft&&(scoreDraft.busy||scoreDraft.listening||scoreDraft.text||scoreDraft.raw||scoreDraft.values?.some(Boolean)));
+}
+function cloudCurrent(){return JSON.stringify(s)}
+async function cloudApply(row,expectedRaw,force=false){
+ if(!row||!cloudValidate(row.data))throw new Error('Nicht kompatibler Cloud-Datenstand');
+ if(cloud.paused||cloudCurrent()!==expectedRaw||(!force&&cloudEditing())){cloudSetStatus('Cloud-Änderung bereit · Eingabe zuerst abschliessen','warn');return false}
+ const replacement=JSON.parse(JSON.stringify(row.data)),hash=await cloudHash(replacement);
+ if(cloud.paused||cloudCurrent()!==expectedRaw||(!force&&cloudEditing())){cloudSetStatus('Cloud-Änderung bereit · Eingabe zuerst abschliessen','warn');return false}
+ // Do not erase the local trip if the device has insufficient storage.
+ try{localStorage.setItem('golfpro26',JSON.stringify(replacement))}catch(e){cloudSetStatus('Cloud-Daten passen nicht in den lokalen Speicher. Der bisherige Stand bleibt erhalten.','warn');return false}
+ importSequence++;stopSpeech();scoreDraft=null;lastVoiceCommit=null;s=replacement;tee=0;migrate();
+ cloud.raw=cloudCurrent();cloudMark(row,hash);render();return true;
+}
+function cloudOnSave(raw){
+ if(!cloud.ready||cloud.paused)return;
+ const changed=raw!==cloud.raw;cloud.raw=raw;
+ if(!changed||!cloud.session)return;
+ if(cloud.busy){cloud.again=true;return}
+ if(cloud.pending){cloudPaint();return}
+ cloudSetStatus(navigator.onLine===false?'Offline · lokal gespeichert':'Lokal gespeichert · Abgleich ausstehend','warn');
+ cloudSchedule(650);
+}
+function cloudSchedule(delay=100){
+ if(!cloud.ready||!cloud.session||cloud.paused)return;
+ clearTimeout(cloud.timer);cloud.timer=setTimeout(()=>cloudSync(),delay);
+}
+async function cloudSync(manual=false){
+ if(!cloud.ready||!cloud.session||cloud.paused)return;
+ if(cloud.busy){cloud.again=cloud.again||manual;return}
+ if(navigator.onLine===false){cloudSetStatus('Offline · Daten bleiben lokal gespeichert','warn');return}
+ if(!manual&&document.visibilityState==='hidden')return;
+ if(cloud.pending&&!manual){cloudPaint();return}
+ cloud.busy=true;cloud.again=false;
+ try{
+  const raw=cloudCurrent(),data=JSON.parse(raw),hash=await cloudHash(data),meta=cloudScopedMeta();
+  if(manual||cloud.tone!=='ok')cloudSetStatus('Cloud-Abgleich läuft …','sync');
+  let head=await cloudHead();
+  if(!head){cloudWaitForChoice(null);return}
+  const rev=Number(head.revision);
+  if(!Number.isSafeInteger(rev))throw new Error('Ungültige Cloud-Version');
+  if(meta&&rev===meta.rev){
+   if(hash===meta.hash){cloudMark(head,hash);return}
+   if(!cloudValidate(data))throw new Error('Lokaler Datenstand unvollständig');
+   let written=await cloudWrite(data,rev);
+   if(!written){cloudWaitForChoice(await cloudRead());return}
+   cloudMark(written,hash);return;
+  }
+  let row=await cloudRead();if(!row){cloudWaitForChoice(null);return}
+  if(!cloudValidate(row.data))throw new Error('Cloud-Datenstand nicht kompatibel');
+  const remoteHash=await cloudHash(row.data);
+  if(remoteHash===hash){cloudMark(row,hash);return}
+  if(meta&&hash===meta.hash&&!cloud.pending){await cloudApply(row,raw);return}
+  cloudWaitForChoice(row);
+ }catch(e){
+  if(cloud.session)cloudSetStatus(e.status===404||e.status===403?'Cloud-Datenbank nicht bereit. SQL-Einrichtung und Berechtigungen prüfen.':'Cloud nicht erreichbar oder Abgleich fehlgeschlagen. Lokale Daten bleiben erhalten.','warn');
+ }finally{
+  cloud.busy=false;
+  // A score may have been saved while a request was travelling.
+  if(cloud.again&&!cloud.pending){cloud.again=false;cloudSchedule(350)}
+ }
+}
+async function cloudResolve(choice){
+ if(cloud.busy||!cloud.session||!cloud.pending||cloud.paused)return;
+ if(choice==='remote'&&!cloud.pending.row)return;
+ if(navigator.onLine===false){cloudSetStatus('Bitte zuerst mit dem Internet verbinden.','warn');return}
+ if(cloudEditing()){cloudSetStatus('Bitte zuerst laufende Eingaben abschliessen.','warn');return}
+ let pending=cloud.pending,shownRev=pending.row?Number(pending.row.revision):null;
+ let msg=choice==='remote'?'Cloud-Stand laden? Dies ersetzt die lokale Reise. Bei Bedarf vorher lokales Backup erstellen.':pending.row?'Diesen Geräte-Stand in die Cloud übernehmen? Dies ersetzt die dortige Reise auf allen Geräten. Bei Bedarf vorher Cloud-Backup erstellen.':'Die Reise dieses Geräts erstmalig in der Cloud speichern?';
+ if(!confirm(msg))return;
+ cloud.busy=true;cloud.again=false;
+ try{
+  let raw=cloudCurrent(),data=JSON.parse(raw),head=await cloudHead(),rev=head?Number(head.revision):null;
+  if(rev!==shownRev){cloudWaitForChoice(head?await cloudRead():null);cloudSetStatus('Cloud wurde inzwischen geändert. Bitte Auswahl erneut prüfen.','warn');return}
+  if(choice==='remote'){
+   let row=await cloudRead();if(!row||Number(row.revision)!==shownRev){cloudWaitForChoice(row);return}
+   await cloudApply(row,raw,true);
+  }else{
+   if(!cloudValidate(data))throw new Error('Unvollständiger Datenstand');
+   let hash=await cloudHash(data),written=await cloudWrite(data,rev);
+   if(!written){cloudWaitForChoice(await cloudRead());return}
+   cloudMark(written,hash);
+  }
+ }catch(e){cloudSetStatus('Übernahme fehlgeschlagen. Kein lokaler Stand wurde gelöscht. Bitte erneut versuchen.','warn')}
+ finally{cloud.busy=false;if(cloud.again&&!cloud.pending)cloudSchedule(350)}
+}
+function cloudBackupRemote(){
+ let data=cloud.pending?.row?.data;if(!data)return;
+ let file=new File([JSON.stringify(data,null,2)],'Golftrip-Cloud-Backup-'+new Date().toISOString().slice(0,10)+'.json',{type:'application/json'});
+ if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:'Harry’s Golftrip Cloud-Backup'}).catch(()=>{});
+ else downloadBackup(file);
+}
+async function cloudSignOut(){
+ if(cloud.busy||!cloud.session)return;
+ if(!confirm('Abmelden? Deine Reise bleibt lokal gespeichert. Nicht synchronisierte Änderungen können später abgeglichen werden.'))return;
+ cloud.busy=true;clearTimeout(cloud.timer);
+ try{if(navigator.onLine!==false)await cloudRequest('/auth/v1/logout?scope=local',{method:'POST',token:cloud.session.access_token})}catch(e){}
+ finally{cloudRemove(CLOUD_KEYS.session);cloud.session=null;cloud.pending=null;cloud.busy=false;cloudSetStatus('Abgemeldet · nur lokal gespeichert');render()}
+}
+function cloudStart(){
+ cloud.ready=true;cloud.raw=cloudCurrent();
+ if(cloud.session){cloudSetStatus('Cloud-Abgleich ausstehend','warn');cloudSchedule(150)}
+ else cloudSetStatus(cloud.cfg.url?'Nicht angemeldet · lokal gespeichert':'Nur lokal gespeichert · Cloud einrichten');
+ if(typeof window.addEventListener==='function'){
+  window.addEventListener('online',()=>cloudSchedule(100));window.addEventListener('offline',()=>{if(cloud.session)cloudSetStatus('Offline · Daten bleiben lokal gespeichert','warn')});
+  window.addEventListener('focus',()=>cloudSchedule(100));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')cloudSchedule(100)});
+  document.addEventListener('focusout',()=>cloudSchedule(600));
+  // Do not leave a stale tab silently overwriting the local store.
+  window.addEventListener('storage',e=>{if(e.key==='golfpro26'&&e.newValue&&e.newValue!==cloudCurrent()&&cloud.session){{cloud.paused=true;clearTimeout(cloud.timer);cloudSetStatus('Ein anderes Fenster wurde geändert. Bitte diese App neu laden.','warn')}}});
+  setInterval(()=>{if(document.visibilityState!=='hidden')cloudSync()},15000);
+ }
+}
+
+async function photos(...args){cloud.holds++;try{return await photosLocal(...args)}finally{cloud.holds--;cloudSchedule(500)}}
+async function restore(...args){cloud.holds++;try{return await restoreLocal(...args)}finally{cloud.holds--;cloudSchedule(500)}}
+async function importPlayedCard(...args){cloud.holds++;try{return await importPlayedCardLocal(...args)}finally{cloud.holds--;cloudSchedule(500)}}
+async function importCourse(...args){cloud.holds++;try{return await importCourseLocal(...args)}finally{cloud.holds--;cloudSchedule(500)}}
+async function cardPhoto(...args){cloud.holds++;try{return await cardPhotoLocal(...args)}finally{cloud.holds--;cloudSchedule(500)}}
+migrate();if(s.plan.length===D.length)render();else generate();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+cloudStart();
 </script></html>
