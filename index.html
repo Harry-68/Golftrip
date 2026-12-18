@@ -11,7 +11,10 @@ body{background:#f5f6f8;color:#34465b}header{background:#e8eef5;color:#34465b;pa
 
 .native-score{background:#f7f9fc}.native-context{font-size:15px;font-weight:700;margin:5px 0 12px;color:#34465b}.mode65{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mode65 button{padding:9px 3px;font-size:14px;min-height:48px}.native-hole{display:flex;flex-direction:column;justify-content:flex-end;background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:9px 12px}.native-hole strong{font-size:22px}.native-hole small{color:#65758b}.native-score textarea{min-height:52px;font-size:18px;line-height:1.4;resize:vertical}.native-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.native-actions button{font-size:14px;min-height:50px;margin-top:8px}.native-focus{display:block;width:100%;min-height:50px;margin-top:8px}.native-help{font-size:12px;margin:8px 0 12px}.native-summary{background:#e4edf6;color:#30485f;padding:12px;border-radius:12px;margin:12px 0;font-weight:750;font-size:17px;overflow-wrap:anywhere}.quick-pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.quick-pad button{min-height:46px;padding:5px;font-size:19px;background:#fff;border:1px solid #d4e0eb}.undo65{width:100%;margin-top:8px}.native-score .draft-review .bulk-actions button{min-height:50px}.native-score .draft-review input{font-size:20px}.native-score .draft-review input#singleScore{font-size:30px}.native-score .photo-import{background:transparent}
 @media(max-width:450px){main{padding:12px 10px 100px}body section{padding:13px}header{padding:20px 15px}header h1{font-size:28px}nav button{font-size:11px;min-width:0}input,textarea,select{font-size:16px!important}.native-score .draft-review input#singleScore{font-size:30px!important}.native-score textarea{font-size:18px!important}.quick-pad{grid-template-columns:repeat(4,minmax(0,1fr))}.mode65 button{font-size:13px!important}.voice-target{grid-template-columns:1fr 1fr}}
-</style><header><small>GOLF TRAVEL EDITION · V6.5</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
+
+.auto-insert66{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.35}.auto-insert66 input{width:22px;min-height:auto;height:22px;flex:none}.saved-card{background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:10px;margin:12px 0}.saved-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:7px}.saved-hole-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.saved-hole-grid .saved-hole{display:flex;min-width:0;min-height:45px;padding:3px 0;align-items:center;justify-content:center;flex-direction:column;background:#f3f5f8;color:#63778b;border:1px solid #dfe5eb;border-radius:8px;font-size:14px}.saved-hole small{font-size:10px}.saved-hole strong{font-size:17px}.saved-hole-grid .done{background:#e2edf6;color:#304c65}.saved-hole-grid .selected{border:2px solid #526d8b;background:#f4f7fa}.saved-confirm{margin:8px 0 0;color:#285e44;font-size:13px;font-weight:750;overflow-wrap:anywhere}.commit66{width:100%;min-height:56px!important;margin-top:8px;font-size:18px!important;background:#526d8b;color:#fff}.native-actions .native-focus{width:auto}.native-summary{font-size:15px}.native-actions{grid-template-columns:1fr 1fr}.native-actions button{margin-top:5px}.native-score .saved-hole{cursor:pointer}
+@media(max-width:420px){.saved-hole-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.commit66{font-size:17px!important}.saved-hole-grid .saved-hole{min-height:44px}.voice-target select{font-size:15px!important}}
+</style><header><small>GOLF TRAVEL EDITION · V6.6</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
 let I=[0,1,2,3,4],D=[0,1,2,3];const $=x=>document.getElementById(x),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fresh=()=>({names:['Harry','Spieler 2','Spieler 3','Spieler 4','Spieler 5'],days:D.map(i=>({date:'',course:'',a:'09:00',b:'09:10',pin:'',drive:'',pinDist:'',driveDist:'',photos:[]})),plan:[],scores:D.map(()=>I.map(()=>Array(18).fill('')))});let s=fresh(),tab=0,d=0,p=0;try{let x=JSON.parse(localStorage.getItem('golfpro26'));if(x&&x.names&&x.days&&x.plan)s=x}catch(e){}
 function save(){try{localStorage.setItem('golfpro26',JSON.stringify(s));if($('status'))$('status').textContent='Lokal gespeichert';return true}catch(e){if($('status'))$('status').textContent='Speicher voll oder nicht verfügbar';return false}}
@@ -151,27 +154,72 @@ function scoreRows(raw){
  return choices.slice(0,40);
 }
 // Never infer a hole from the position of a missing or merged spoken number.
+// Automatic mapping based on the words actually returned by the dictation service.
 function parseDictatedScores(text,q){
- const normalized=normalizeSpoken(text),explicit=/\bloch\b/.test(normalized);
- if(!String(text).trim())throw Error('Noch keine Schläge eingegeben.');
- if(q.mode==='multi'&&(!explicit||normalized.replace(/[,;:!?().\/\n\r]+/g,' ').split(/\s+/).filter(Boolean).filter(t=>!voiceFiller.has(t))[0]!=='loch'))throw Error('Bitte jedes Loch ausdrücklich nennen, z.B. «Loch 1, Schläge 5; Loch 3, Schläge 4».');
- if(q.mode==='sequence'&&explicit)throw Error('In der Zahlenfolge nur Schläge nennen. Für einzelne Lochnummern «Lochnummern diktieren» wählen.');
- // A bare 15 is never silently split into hole 1 / score 5.
- const a=parseSpeech(text,q.start);
- const holes=a.map((v,i)=>v?i+1:null).filter(Boolean);
- if(q.mode==='single'){
-  if(holes.length!==1)throw Error('Bitte nur die Schlagzahl für Loch '+q.start+' diktieren.');
-  if(holes[0]!==q.start)throw Error('Diktiert wurde Loch '+holes[0]+', ausgewählt ist Loch '+q.start+'. Bitte Zielloch wählen oder Diktat korrigieren.');
+ const normalized=normalizeSpoken(text).trim();
+ const result=Array(18).fill('');
+ let explicit=/\bloch\b/.test(normalized),notes=[];
+ if(!normalized)throw Error('Bitte zuerst eine Schlagzahl oder Zahlenfolge diktieren.');
+ const start=Number(q.start);
+ if(!Number.isInteger(start)||start<1||start>18)throw Error('Bitte ein Startloch zwischen 1 und 18 wählen.');
+ const put=(hole,value)=>{
+  let v=scoreValue(value);
+  if(!Number.isInteger(hole)||hole<1||hole>18)throw Error('Die Lochnummer '+hole+' ist ungültig (1–18).');
+  if(!v)throw Error('Für Loch '+hole+' ist die Schlagzahl nicht eindeutig (1–30 oder X).');
+  if(result[hole-1])throw Error('Loch '+hole+' wurde zweimal angegeben. Bitte nur eine Schlagzahl je Loch nennen.');
+  result[hole-1]=v;
+ };
+ const tokenize=x=>x.replace(/[,;:!?().\/\n\r]+/g,' ').replace(/[–—−-]/g,' ').split(/\s+/).filter(Boolean).filter(t=>!voiceFiller.has(t));
+ if(/(^|\s)[−-]\s*\d/.test(normalized))throw Error('Negative Schlagzahlen sind nicht möglich.');
+ if(explicit){
+  // Explicit hole phrases can be sparse, e.g. Loch 1 fünf, Loch 3 vier.
+  let tokens=tokenize(normalized);
+  if(tokens[0]!=='loch')throw Error('Bitte jede Lochnummer zusammen mit ihrer Schlagzahl nennen oder nur eine Zahlenfolge diktieren.');
+  if(tokens.filter(t=>t==='loch').length>1){
+   for(let i=0;i<tokens.length;){
+    if(tokens[i++]!=='loch')throw Error('Eine Lochangabe fehlt. Sage z.B. «Loch 3, Schläge 5».');
+    const hole=tokens[i++],v=tokens[i++];
+    if(!/^\d+$/.test(hole||'')||v===undefined)throw Error('Eine Lochnummer oder Schlagzahl fehlt.');
+    put(Number(hole),v);
+   }
+  }else{
+   // A single explicit anchor can introduce a series: Loch 4, Schläge 5 6 4.
+   const hole=Number(tokens[1]),scores=tokens.slice(2);
+   if(!scores.length)throw Error('Für Loch '+(tokens[1]||'?')+' fehlt die Schlagzahl.');
+   if(scores.length>1)notes.push('Nach der ersten Lochnummer als fortlaufende Schlagfolge interpretiert.');
+   scores.forEach((v,i)=>put(hole+i,v));
+  }
+ }else{
+  // Colon pairs such as 1:5, 3:4 are explicit hole/score mappings.
+  let pairText=normalized.replace(/(?:schläge|schlaege|schlag|schlagzahl|score)\b/g,'').trim();
+  const pairPattern=/(\d{1,2})\s*[:=]\s*(\d{1,2}|x)\b/g;
+  const colonPairs=Array.from(pairText.matchAll(pairPattern));
+  if(q.mode!=='sequence'&&colonPairs.length&&pairText.replace(pairPattern,'').replace(/[\s,;.!]+/g,'')===''){
+   explicit=true;colonPairs.forEach(m=>put(Number(m[1]),m[2]));if(colonPairs.length===1&&q.mode==='auto')notes.push('Doppelpunkt als Lochnummer:Schläge interpretiert.');
+  }else{
+   let tokens=tokenize(normalized);if(!tokens.length)throw Error('Keine Schlagzahlen gefunden.');
+   // An iPhone may run a row of a few single-digit numbers together.
+   // Never silently split a possible two-digit score; ask for confirmation of merged values.
+   let values=[];
+   for(let t of tokens){
+    let v=scoreValue(t);
+    if(v){values.push(v);continue}
+    if(/^[1-9]{2,18}$/.test(t)&&Number(t)>30){values.push(...t.split(''));notes.push('Zusammenhängende Ziffern «'+t+'» als einzelne Schläge gelesen. Bitte prüfen.');continue}
+    throw Error('«'+t+'» ist keine verwendbare Schlagzahl. Bitte Zahlen von 1–30 oder X eingeben.');
+   }
+   values.forEach((v,i)=>put(start+i,v));
+  }
  }
- if(q.mode==='multi'){
-  const labels=(normalized.match(/\bloch\b/g)||[]).length;
-  if(holes.length!==labels)throw Error('Nicht jede Schlagzahl hat eine eigene Lochnummer. Bitte «Loch» vor jeder Angabe wiederholen.');
- }
+ const holes=result.map((v,i)=>v?i+1:null).filter(Boolean);
+ if(!holes.length)throw Error('Keine Schläge erkannt.');
+ if(q.mode==='single'&&(holes.length!==1||holes[0]!==start))throw Error('Einzelloch ist gewählt. Für mehrere Schläge bitte «Automatisch» wählen; für ein anderes Loch das Startloch ändern.');
  if(q.mode==='sequence'){
-  const expected=q.end-q.start+1;
-  if(holes.length!==expected)throw Error(holes.length+' von '+expected+' Schlagzahlen erkannt. Es wird nichts zugeordnet, solange die Anzahl nicht stimmt. Bitte die Zahlenfolge korrigieren.');
+   const expected=q.end-q.start+1;
+   if(holes.length!==expected||holes.some((hole,i)=>hole!==start+i))throw Error(holes.length+' von '+expected+' Schlagzahlen für den gewählten Bereich erkannt. Wähle «Automatisch», wenn du nur einen Teil der Runde diktierst.');
  }
- return a;
+ if(q.mode==='multi'&&!explicit)throw Error('Bitte die Lochnummern ausdrücklich nennen oder «Automatisch» wählen.');
+ q.mappingNote=notes.join(' ');
+ return result;
 }
 let lastVoiceCommit=null;
 function canUndoVoice(){return lastVoiceCommit&&lastVoiceCommit.state===s&&lastVoiceCommit.day===d&&lastVoiceCommit.player===p&&lastVoiceCommit.after.every((v,i)=>s.strokes[d][p][i]===v)}
@@ -183,10 +231,10 @@ function undoVoice(){
  lastVoiceCommit=null;stopSpeech();scoreDraft=null;
  let q=currentDraft();q.start=u.start;q.end=Math.min(18,q.start+8);q.message='Letzte Eingabe rückgängig gemacht.';render();
 }
-function clearVoiceCandidate(q){q.values=Array(18).fill('');q.source='voice';q.validatedText=null;q.alternatives=[];q.live=''}
-function changeSequenceEnd(v){let q=currentDraft();stopSpeech();q.end=Math.max(q.start,Math.min(18,Number(v)));clearVoiceCandidate(q);q.text='';q.message='';render()}
+function clearVoiceCandidate(q){q.values=Array(18).fill('');q.source='voice';q.validatedText=null;q.mappingNote='';q.alternatives=[];q.live=''}
+function changeSequenceEnd(v){let q=currentDraft();stopSpeech();let box=$('scoreSpeech');if(box&&typeof box.value==='string')q.text=box.value;q.end=Math.max(q.start,Math.min(18,Number(v)));clearVoiceCandidate(q);q.message='';if(q.text.trim())prepareVoiceReview(q);render()}
 function pickQuickScore(v){
- let q=currentDraft();if(q.mode!=='single'||q.listening||q.busy)return;
+ let q=currentDraft();if((q.mode!=='single'&&q.mode!=='auto')||q.listening||q.busy)return;
  q.text=String(v);q.alternatives=[];let el=$('scoreSpeech');if(el)el.value=q.text;
  prepareVoiceReview(q);updateNativeReview(q);
 }
@@ -205,13 +253,13 @@ function liveNativeInput(el){
  updateNativeReview(q)
 }
 
-let preferredSpeechLang='de-CH',preferredVoiceMode='single';
+let preferredSpeechLang='de-CH',preferredVoiceMode='auto',preferredAutoInsert=true;
 function nextUnplayed(after=0){
  let vals=s.strokes[d][p],idx=vals.findIndex((v,i)=>i>=after&&!v);
  if(idx<0)idx=vals.findIndex(v=>!v);return idx<0?Math.min(18,Math.max(1,after+1)):idx+1
 }
 function currentDraft(){
- if(!scoreDraft||scoreDraft.state!==s||scoreDraft.day!==d||scoreDraft.player!==p){stopSpeech();scoreDraft={state:s,day:d,player:p,text:'',raw:'',choices:[],values:Array(18).fill(''),message:'',busy:false,start:nextUnplayed(),end:Math.min(18,nextUnplayed()+8),validatedText:null,mode:preferredVoiceMode,lang:preferredSpeechLang,source:'',listening:false,live:'',alternatives:[]}}
+ if(!scoreDraft||scoreDraft.state!==s||scoreDraft.day!==d||scoreDraft.player!==p){stopSpeech();scoreDraft={state:s,day:d,player:p,text:'',raw:'',choices:[],values:Array(18).fill(''),message:'',busy:false,start:nextUnplayed(),end:Math.min(18,nextUnplayed()+8),validatedText:null,mappingNote:'',savedSummary:'',browserAuto:preferredAutoInsert,mode:preferredVoiceMode,lang:preferredSpeechLang,source:'',listening:false,live:'',alternatives:[]}}
  return scoreDraft;
 }
 function stopSpeech(){if(speechSession){let rec=speechSession;speechSession=null;if(scoreDraft)scoreDraft.listening=false;rec._golfCleanup?.();try{rec.abort()}catch{}}}
@@ -223,41 +271,40 @@ function updateVoiceState(q){
  const more=$('voiceMoreButton');if(more)more.disabled=q.listening||q.busy||!q.text.trim();
  const stop=$('voiceStopButton');if(stop)stop.disabled=!q.listening;
 }
-function changeVoiceMode(mode){let q=currentDraft();if(q.busy)return;stopSpeech();q.mode=mode;preferredVoiceMode=mode;q.text='';clearVoiceCandidate(q);q.message='';render()}
-function changeVoiceStart(v){let q=currentDraft();if(q.busy)return;stopSpeech();q.start=Number(v);q.end=Math.max(q.start,Math.min(18,q.start+8));q.text='';clearVoiceCandidate(q);q.message='';render()}
+function changeVoiceMode(mode){let q=currentDraft();if(q.busy)return;stopSpeech();let box=$('scoreSpeech');if(box&&typeof box.value==='string')q.text=box.value;q.mode=mode;preferredVoiceMode=mode;clearVoiceCandidate(q);q.message='';if(q.text.trim())prepareVoiceReview(q);render()}
+function changeVoiceStart(v){let q=currentDraft();if(q.busy)return;stopSpeech();let box=$('scoreSpeech');if(box&&typeof box.value==='string')q.text=box.value;q.start=Number(v);q.end=Math.max(q.start,Math.min(18,q.start+8));clearVoiceCandidate(q);q.message='';if(q.text.trim())prepareVoiceReview(q);render()}
+function changeAutoInsert(v){let q=currentDraft();q.browserAuto=!!v;preferredAutoInsert=!!v}
 function changeVoiceLang(v){let q=currentDraft();stopSpeech();q.lang=v;preferredSpeechLang=v;q.live='';render()}
 function editVoiceText(v){liveNativeInput({value:v})}
 function keyboardDictation(){let q=currentDraft();if(q.busy)return;stopSpeech();q.live='';let el=$('scoreSpeech');if(el){el.readOnly=false;el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch{}}draftMessage('Tippe auf das Mikrofon der Tastatur und diktiere. Der Vorschlag erscheint automatisch.');updateVoiceState(q)}
 function reviewMarkup(q){
  if(!q.values.some(Boolean))return '';
- let single=q.source==='voice'&&q.mode==='single'&&q.values.filter(Boolean).length===1,k=single?q.values.findIndex(Boolean):-1;
+ let single=q.source==='voice'&&q.values.filter(Boolean).length===1,k=single?q.values.findIndex(Boolean):-1;
  if(single)return `<div class="draft-review single-review"><h3>Loch ${k+1} · Erkannte Schläge</h3><label class="muted" for="singleScore">Bei Bedarf korrigieren</label><div class="stepper"><button class="alt" onclick="stepVoiceScore(-1)" aria-label="Ein Schlag weniger">−</button><input id="singleScore" class="draft-input" data-hole="${k}" inputmode="text" aria-label="Erkanntes Loch ${k+1}" value="${E(q.values[k])}" oninput="reviewValueEdit(${k},this.value)"><button class="alt" onclick="stepVoiceScore(1)" aria-label="Ein Schlag mehr">+</button><button class="alt" onclick="markVoiceX()">X</button></div><p class="muted">X = Loch gestrichen. Speichern berechnet Stableford neu.</p><div class="bulk-actions"><button onclick="applyScoreDraft()">Speichern &amp; nächstes Loch</button><button class="alt" onclick="discardScoreDraft()">Verwerfen</button></div></div>`;
  return `<div class="draft-review"><h3>Erkannte Schläge kontrollieren</h3><p class="muted">Leere Felder verändern bestehende Schläge nicht. Korrigiere falsche Werte vor dem Speichern.</p><div class="draft-grid">${q.values.map((v,i)=>q.source==='voice'&&!v?'':`<label>Loch ${i+1}<input class="draft-input" data-hole="${i}" aria-label="Erkanntes Loch ${i+1}" value="${E(v)}" placeholder="${E(s.strokes[d][p][i]||'–')}" oninput="reviewValueEdit(${i},this.value)"></label>`).join('')}</div><div class="bulk-actions"><button onclick="applyScoreDraft()">Schläge speichern</button><button class="alt" onclick="discardScoreDraft()">Verwerfen</button></div></div>`
 }
 function stepVoiceScore(delta){let q=currentDraft(),el=$('singleScore');if(!el)return;let k=Number(el.dataset.hole),v=Number(el.value);if(!Number.isInteger(v)||v<1)v=1;v=Math.min(30,Math.max(1,v+delta));el.value=String(v);q.values[k]=String(v);let sm=$('nativeSummary');if(sm)sm.textContent='Loch '+(k+1)+': '+v}
 function markVoiceX(){let q=currentDraft(),el=$('singleScore');if(!el)return;el.value='X';q.values[Number(el.dataset.hole)]='X';let sm=$('nativeSummary');if(sm)sm.textContent='Loch '+(Number(el.dataset.hole)+1)+': X'}
 function scoreTools(){
- let q=currentDraft(),single=q.mode==='single',seq=q.mode==='sequence',multi=q.mode==='multi';
+ let q=currentDraft(),single=q.mode==='single',seq=q.mode==='sequence',multi=q.mode==='multi',auto=q.mode==='auto';
  let holeOpts=(lo,hi,chosen,withValues=false)=>Array.from({length:hi-lo+1},(_,i)=>{let n=i+lo;return `<option value="${n}" ${chosen===n?'selected':''}>Loch ${n}${withValues&&s.strokes[d][p][n-1]?' · '+E(s.strokes[d][p][n-1]):''}</option>`}).join('');
  return `<div class="bulk native-score"><h3>Score diktieren</h3>
  <div class="native-context">${N(p)} · Tag ${d+1}</div>
- <div class="mode65">
- <button class="${single?'':'alt'}" aria-pressed="${single}" onclick="changeVoiceMode('single')">Ein Loch</button>
- <button class="${multi?'':'alt'}" aria-pressed="${multi}" onclick="changeVoiceMode('multi')">Lochnummern</button>
- <button class="${seq?'':'alt'}" aria-pressed="${seq}" onclick="changeVoiceMode('sequence')">Zahlenfolge</button>
- </div>
- ${!multi?`<div class="voice-target"><div><label for="scoreStart">${single?'Zielloch':'Von'}</label><select id="scoreStart" onchange="changeVoiceStart(this.value)" ${q.listening?'disabled':''}>${holeOpts(1,18,q.start,true)}</select></div>${seq?`<div><label for="scoreEnd">Bis</label><select id="scoreEnd" onchange="changeSequenceEnd(this.value)" ${q.listening?'disabled':''}>${holeOpts(q.start,18,q.end)}</select></div>`:`<div class="native-hole"><small>Ausgewählt</small><strong>Loch ${q.start}</strong></div>`}</div>`:''}
- <p class="voice-example">${single?'Sag nur die Schläge: «fünf Schläge».':multi?'Sage jede Lochnummer und Schlagzahl: «Loch eins, Schläge fünf. Loch drei, Schläge vier».':`Diktiere genau ${q.end-q.start+1} Zahlen für Loch ${q.start} bis ${q.end}, z.B. «fünf, vier, sechs».`}</p>
- <label for="scoreSpeech">Diktatfeld</label><textarea id="scoreSpeech" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" rows="${single?1:3}" placeholder="${single?'z.B. fünf Schläge':multi?'Loch 1 Schläge 5; Loch 3 Schläge 4':'5, 4, 6, …'}" oninput="if(!event.isComposing)liveNativeInput(this)" oncompositionend="liveNativeInput(this)" ${q.listening||q.busy?'readonly':''}>${E(q.text)}</textarea>
- <div class="native-actions"><button class="native-focus" type="button" onclick="keyboardDictation()" ${q.listening?'disabled':''}>Tastatur zum Diktieren öffnen</button><button class="alt" type="button" onclick="previewSpeech()" ${q.listening?'disabled':''}>Text prüfen</button></div>
- <p class="muted native-help">Tippe auf das Mikrofon der iPhone-Tastatur. Der Vorschlag erscheint automatisch. Sprich deutlich Hochdeutsch, falls Zahlen im Dialekt falsch erkannt werden.</p>
+ <div class="saved-card"><div class="saved-head"><strong>Gespeicherte Scorekarte</strong><span class="muted">${s.strokes[d][p].filter(Boolean).length}/18 Löcher</span></div><div class="saved-hole-grid">${s.strokes[d][p].map((v,i)=>`<button class="saved-hole ${v?'done':''} ${q.start===i+1?'selected':''}" onclick="changeVoiceStart(${i+1})" aria-label="Loch ${i+1}, ${v?E(v)+' Schläge':'offen'}"><small>${i+1}</small><strong>${E(v||'–')}</strong></button>`).join('')}</div>${q.savedSummary?`<p class="saved-confirm" role="status">${E(q.savedSummary)}</p>`:''}</div>
+ <div class="voice-target"><div><label for="scoreStart">Startloch bei Zahlenfolge</label><select id="scoreStart" onchange="changeVoiceStart(this.value)" ${q.listening?'disabled':''}>${holeOpts(1,18,q.start,true)}</select></div><div><label for="voiceMode">Zuordnung</label><select id="voiceMode" onchange="changeVoiceMode(this.value)" ${q.listening?'disabled':''}><option value="auto" ${auto?'selected':''}>Automatisch</option><option value="single" ${single?'selected':''}>Ein Loch</option><option value="multi" ${multi?'selected':''}>Lochnummern</option><option value="sequence" ${seq?'selected':''}>Fester Bereich</option></select></div></div>
+ ${seq?`<label for="scoreEnd">Bis Loch</label><select id="scoreEnd" onchange="changeSequenceEnd(this.value)" ${q.listening?'disabled':''}>${holeOpts(q.start,18,q.end)}</select>`:''}
+ <p class="voice-example">${single?'Sag nur die Schlagzahl, z.B. «fünf».':multi?'«Loch eins, Schläge fünf. Loch drei, Schläge vier».':seq?`Diktiere genau ${q.end-q.start+1} Zahlen für Loch ${q.start} bis ${q.end}.`:'Diktiere beliebig viele Zahlen ab Loch '+q.start+' (z.B. «5, 4, 6») oder nenne die Lochnummern direkt.'}</p>
+ <label for="scoreSpeech">Diktatfeld</label><textarea id="scoreSpeech" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" rows="${single?1:2}" placeholder="${single?'z.B. fünf':multi?'Loch 1 Schläge 5; Loch 3 Schläge 4':'5, 4, 6, …'}" oninput="liveNativeInput(this)" oncompositionend="liveNativeInput(this)" onchange="if(currentDraft().text!==this.value)liveNativeInput(this)" onblur="if(currentDraft().text!==this.value)liveNativeInput(this)" ${q.listening||q.busy?'readonly':''}>${E(q.text)}</textarea>
+ <div class="native-actions"><button class="alt native-focus" type="button" onclick="keyboardDictation()" ${q.listening?'disabled':''}>Tastatur-Diktat</button><button class="alt" type="button" onclick="previewSpeech()" ${q.listening?'disabled':''}>Zuordnung prüfen</button></div>
+ <button class="commit66" id="commitScores" type="button" onclick="applyScoreDraft(true)" ${q.busy?'disabled':''}>In Scorekarte eintragen</button>
+ <p class="muted native-help">Diktiere über das Mikrofon der iPhone-Tastatur. Anschliessend auf „In Scorekarte eintragen“ tippen. Die App liest den Text direkt aus und speichert die Schläge.</p>
  <div class="native-summary" id="nativeSummary" aria-live="polite">${E(q.values.map((v,i)=>v?'Loch '+(i+1)+': '+v:'').filter(Boolean).join(' · ')||(single?'Zielloch '+q.start+' · Noch keine Schlagzahl':'Noch keine eindeutige Zuordnung'))}</div>
- ${single?`<div class="quick-pad" aria-label="Schlagzahl korrigieren">${['1','2','3','4','5','6','7','8','9','10','11','X'].map(v=>`<button class="alt" onclick="pickQuickScore('${v}')" ${q.listening||q.busy?'disabled':''} aria-label="${v==='X'?'Loch gestrichen':v+' Schläge'}">${v}</button>`).join('')}</div>`:''}
+ ${single||auto?`<div class="quick-pad" aria-label="Schlagzahl korrigieren">${['1','2','3','4','5','6','7','8','9','10','11','X'].map(v=>`<button class="alt" onclick="pickQuickScore('${v}')" ${q.listening||q.busy?'disabled':''} aria-label="${v==='X'?'Loch gestrichen':v+' Schläge'}">${v}</button>`).join('')}</div>`:''}
  <p class="muted" id="draftstatus" role="status" aria-live="polite">${E(q.message)}</p>
  <div id="voiceReview">${reviewMarkup(q)}</div>
  ${canUndoVoice()?`<button class="alt undo65" onclick="undoVoice()">Letzte Eingabe rückgängig</button>`:''}
  <details class="photo-import" ${q.listening||q.alternatives.length?'open':''}><summary>Alternativ: Browser-Mikrofon</summary>
- <label for="voiceLang">Erkennungssprache</label><select id="voiceLang" onchange="changeVoiceLang(this.value)" ${q.listening?'disabled':''}><option value="de-CH" ${q.lang==='de-CH'?'selected':''}>Deutsch (Schweiz)</option><option value="de-DE" ${q.lang==='de-DE'?'selected':''}>Deutsch (Deutschland)</option></select>
+ <label class="auto-insert66"><input type="checkbox" onchange="changeAutoInsert(this.checked)" ${q.browserAuto?'checked':''} ${q.listening?'disabled':''}> Eindeutiges Diktat nach Ende automatisch eintragen</label><label for="voiceLang">Erkennungssprache</label><select id="voiceLang" onchange="changeVoiceLang(this.value)" ${q.listening?'disabled':''}><option value="de-CH" ${q.lang==='de-CH'?'selected':''}>Deutsch (Schweiz)</option><option value="de-DE" ${q.lang==='de-DE'?'selected':''}>Deutsch (Deutschland)</option></select>
  <div class="voice-state ${q.listening?'active':''}" id="voiceState" role="status">${q.listening?'Mikrofon aktiv':'Mikrofon aus'}</div>
  <div class="bulk-actions"><button id="voiceStartButton" type="button" onclick="dictateScores(false)" ${q.listening||q.busy?'disabled':''}>Mikrofon starten</button><button class="alt" id="voiceStopButton" type="button" onclick="finishSpeech()" ${!q.listening?'disabled':''}>Diktat beenden</button></div>
  ${!single?`<button class="alt" id="voiceMoreButton" type="button" onclick="dictateScores(true)" ${q.listening||q.busy||!q.text.trim()?'disabled':''}>Weiter diktieren</button>`:''}
@@ -273,9 +320,9 @@ function scoreTools(){
  </details></div>`
 }
 function prepareVoiceReview(q){
- q.source='voice';q.values=Array(18).fill('');q.validatedText=null;
+ q.source='voice';q.values=Array(18).fill('');q.validatedText=null;q.mappingNote='';
  try{let incoming=parseDictatedScores(q.text,q),count=incoming.filter(Boolean).length;q.values=incoming;q.validatedText=q.text;
- q.message=count===1?'Zielloch und Schlagzahl kontrollieren, danach speichern.':count+' Löcher eindeutig erkannt. Bitte alle Werte kontrollieren.';let high=incoming.map((v,i)=>Number(v)>12?'Loch '+(i+1)+': '+v:'').filter(Boolean);if(high.length)q.message+=' Achtung, hohe Schlagzahl: '+high.join(', ')+'.';
+ q.message=count===1?'Zielloch und Schlagzahl kontrollieren, danach speichern.':count+' Löcher eindeutig erkannt. Bitte alle Werte kontrollieren.';let high=incoming.map((v,i)=>Number(v)>12?'Loch '+(i+1)+': '+v:'').filter(Boolean);if(high.length)q.message+=' Achtung, hohe Schlagzahl: '+high.join(', ')+'.';if(q.mappingNote)q.message+=' '+q.mappingNote;
  return true}catch(e){q.message=e.message;return false}
 }
 function previewSpeech(){let q=currentDraft();stopSpeech();let el=$('scoreSpeech');if(el&&typeof el.value==='string')q.text=el.value;q.live='';prepareVoiceReview(q);render()}
@@ -291,7 +338,7 @@ function dictateScores(append=false){
  if(!Recognition){draftMessage('Direkte Spracherkennung ist in diesem Browser nicht verfügbar. Wähle «Tastatur-Diktat» und benutze das Mikrofon der Tastatur.');return}
  stopSpeech();
  const prefix=append?q.text.trim():'',previous=q.text;let finalized=[],interim=[],altByIndex=[],lastFinal='',lastVisible='',error='',ending=false,received=false;
- q.listening=true;q.live='';q.alternatives=[];q.message='Mikrofon wird gestartet …';q.source='voice';q.values=Array(18).fill('');render();
+ q.listening=true;q.commitOnEnd=false;q.live='';q.alternatives=[];q.message='Mikrofon wird gestartet …';q.source='voice';q.values=Array(18).fill('');render();
  const active=()=>speechSession===rec&&q===scoreDraft&&q.state===s&&q.day===d&&q.player===p&&tab===1;
  let rec,startTimer,stopTimer;
  const clearTimers=()=>{clearTimeout(startTimer);clearTimeout(stopTimer)};
@@ -340,7 +387,9 @@ function dictateScores(append=false){
     if(error)q.message=error+' Bisherige Erkennung: '+q.message;
    }else if(received){q.message='Die Erkennung war noch nicht abgeschlossen. Bitte Text kontrollieren und «Diktat prüfen» wählen.'}
    else q.message=error||'Keine Schläge erkannt. Starte das Mikrofon erneut oder nutze «Tastatur-Diktat».';
-   render();
+   const safeAuto=q.browserAuto&&!q.mappingNote&&q.values.some(Boolean)&&q.values.every((v,i)=>!v||(Number(v)<=12||v==='X')&&(!s.strokes[d][p][i]||s.strokes[d][p][i]===v));
+   const shouldCommit=(q.commitOnEnd||safeAuto)&&lastFinal&&!interim.some(Boolean)&&!error&&q.validatedText===q.text;q.commitOnEnd=false;render();
+   if(shouldCommit)applyScoreDraft(true);
   };
   rec._golfEnding=()=>{ending=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{if(active()){rec.onend();try{rec.abort()}catch{}}},3500)};
   startTimer=setTimeout(()=>{if(active()){error='Das Mikrofon hat nicht reagiert. Bitte Freigabe prüfen oder Tastatur-Diktat nutzen.';rec.onend();try{rec.abort()}catch{}}},15000);
@@ -372,12 +421,22 @@ async function importPlayedCard(input){
  }catch(e){message('Scorekarte konnte nicht gelesen werden. Internet prüfen, ein scharfes JPG/PNG wählen oder die Schläge diktieren.')}
  finally{if(worker)try{await worker.terminate()}catch{}q.busy=false;if(active())render()}
 }
-function applyScoreDraft(){
- let q=currentDraft();if(q.listening||q.busy)return draftMessage('Bitte zuerst das Diktat bzw. den Fotoimport beenden.');
- if(q.source==='voice'){
-  let el=$('scoreSpeech');
-  if(el&&typeof el.value==='string'&&el.value!==q.text){q.text=el.value;prepareVoiceReview(q);q.message='Diktat wurde noch verändert. '+q.message;updateNativeReview(q);return}
-  if(q.validatedText!==q.text)return draftMessage('Dieser Text ist noch nicht eindeutig geprüft.');
+function applyScoreDraft(fromDictation=false){
+ let q=currentDraft();
+ if(q.busy)return draftMessage('Bitte zuerst den Fotoimport beenden.');
+ if(q.listening){q.commitOnEnd=true;finishSpeech();return;}
+ if(fromDictation||q.source==='voice'){
+  const el=$('scoreSpeech'),raw=el&&typeof el.value==='string'?el.value:q.text;
+  if(!raw.trim())return draftMessage('Bitte zuerst Schläge ins Diktatfeld sprechen oder schreiben.');
+  if(q.source!=='voice'||q.validatedText!==raw||q.text!==raw){
+   q.text=raw;
+   if(!prepareVoiceReview(q)){updateNativeReview(q);return;}
+   updateNativeReview(q);
+  }
+  if(q.mappingNote){
+   const pairs=q.values.map((v,i)=>v?'Loch '+(i+1)+': '+v:'').filter(Boolean);
+   if(!confirm(q.mappingNote+'\n'+pairs.join(' · ')+'\nDiese Zuordnung speichern?'))return;
+  }
  }
  let values=q.values.map(scoreValue);
  if(values.some(v=>v===null))return draftMessage('Bitte nur 1–30 oder X eintragen.');
@@ -389,7 +448,7 @@ function applyScoreDraft(){
  if(!save()){s.strokes[d][p]=prev;draftMessage('Speichern fehlgeschlagen. Speicher prüfen oder Backup exportieren.');return}
  lastVoiceCommit={state:s,day:d,player:p,start:q.start,before:prev,after:s.strokes[d][p].slice()};
  let last=values.reduce((k,v,i)=>v?i+1:k,0),one=q.source==='voice'&&q.mode==='single';
- stopSpeech();scoreDraft=null;let freshDraft=currentDraft();freshDraft.mode=one?'single':q.mode;freshDraft.lang=q.lang;freshDraft.start=nextUnplayed(last);freshDraft.end=Math.min(18,freshDraft.start+Math.max(0,q.end-q.start));freshDraft.message=values.filter(Boolean).length+' Lochwerte gespeichert. '+(s.strokes[d][p].every(Boolean)?'Alle 18 Löcher erfasst.':'Nächstes offenes Loch: '+freshDraft.start+'.');
+ stopSpeech();scoreDraft=null;let freshDraft=currentDraft();freshDraft.mode=q.mode;freshDraft.lang=q.lang;freshDraft.start=nextUnplayed(last);freshDraft.end=Math.min(18,freshDraft.start+Math.max(0,q.end-q.start));freshDraft.savedSummary='Eingetragen: '+values.map((v,i)=>v?'Loch '+(i+1)+' = '+v:'').filter(Boolean).join(' · ');freshDraft.message=values.filter(Boolean).length+' Lochwerte gespeichert. '+(s.strokes[d][p].every(Boolean)?'Alle 18 Löcher erfasst.':'Nächstes offenes Loch: '+freshDraft.start+'.');
  render();
 }
 function discardScoreDraft(){importSequence++;let old=currentDraft();stopSpeech();scoreDraft=null;let q=currentDraft();q.start=old.start;q.end=old.end;q.mode=old.mode;q.lang=old.lang;q.message='Vorschlag verworfen.';render()}

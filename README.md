@@ -1,4 +1,4 @@
-# Harry’s Golftrip V6.5
+# Harry’s Golftrip V6.6
 
 ## Update
 1. In der bisherigen App unter Setup ein Backup exportieren.
@@ -12,13 +12,13 @@ Auf iPhone/iPad Datei teilen und In Dateien sichern wählen, falls angeboten.
 Download verwendet die Download-Einstellungen des Browsers. In Firefox auf macOS kann unter Einstellungen > Allgemein > Dateien und Anwendungen > Downloads die Nachfrage nach dem Speicherort aktiviert werden.
 Alles zurücksetzen löscht nach zweimaliger Bestätigung alle App-Daten auf diesem Gerät und beginnt wieder mit einer leeren Standardreise. Exportierte Backups werden nicht gelöscht.
 
-## Scores per Sprache (V6.5, optimiert für iPhone)
-Unter Scores zuerst Tag und Spieler wählen. Das native Diktatfeld steht jetzt im Vordergrund. Auf «Tastatur zum Diktieren öffnen» und dann auf das Mikrofon der iPhone-Tastatur tippen. Das iPhone verarbeitet die Stimme; die Web-App prüft und ordnet den erkannten Text automatisch zu. Es wird nichts vor der Bestätigung gespeichert. Falls das Tastatur-Mikrofon fehlt: iPhone Einstellungen > Allgemein > Tastatur > Diktierfunktion aktivieren.
-* Ein Loch (empfohlen während der Runde): Das Zielloch ist fest vorgegeben. Diktiere nur «fünf Schläge». Eine andere ausdrücklich genannte Lochnummer wird abgelehnt. Kontrolliere die angezeigte Zahl, korrigiere bei Bedarf mit den grossen Schlagzahl-Tasten oder +/- und drücke «Speichern & nächstes Loch». Das nächste offene Loch wird automatisch gewählt.
-* Lochnummern: Immer «Loch eins, Schläge fünf. Loch drei, Schläge vier» sagen. Nicht genannte Löcher bleiben unverändert. Angaben ohne Lochnummer, doppelte, unvollständige oder ungültige Angaben werden abgelehnt; es wird keine Lochnummer erraten.
-* Zahlenfolge: Start- und Endloch festlegen (z.B. 10 bis 12) und genau so viele Schläge diktieren. Bei zu wenigen oder zu vielen Zahlen wird kein Score-Vorschlag zur Übernahme angezeigt. Zusammengezogene Zahlen wie 546 werden nicht in einzelne Schläge zerlegt. 
-* Korrektur: Der Vorschlag zeigt Lochnummer und Schlagzahl an. Auffällig hohe Schläge (über 12) werden zusätzlich bestätigt. Die zuletzt gespeicherte Eingabe kann rückgängig gemacht werden, sofern die Runde nicht inzwischen verändert wurde.
-* Browser-Mikrofon bleibt unter «Alternativ» verfügbar, mit Deutsch (Schweiz)/(Deutschland). Die eigentliche akustische Erkennungsqualität hängt von Apple bzw. dem Browser ab. Im Zweifelsfall einzelne Zahlen auf Hochdeutsch deutlich sprechen. Ein praktischer Test auf einem iPhone ist weiterhin erforderlich.
+## Scores per Sprache (V6.6)
+Unter Scores Tag und Spieler wählen. Die Übersicht oben zeigt die tatsächlich gespeicherten Lochwerte, nicht nur den Vorschlag.
+1. «Automatisch» ist die Voreinstellung. Das Startloch wird automatisch vorgeschlagen und lässt sich über die 18-Loch-Übersicht oder das Auswahlfeld ändern.
+2. Im Diktatfeld über die iPhone-Tastatur diktieren, z.B. «5 4 6 3 5» oder «Loch eins fünf, Loch drei vier». Die automatische Zuordnung erscheint als Vorschlag. Es ist keine feste Anzahl bzw. Endloch-Angabe erforderlich.
+3. Auf «In Scorekarte eintragen» tippen. Der Button liest den aktuell sichtbaren Text selbst dann direkt aus, wenn das iPhone kein Eingabeereignis geschickt hat, ordnet ihn zu und speichert die Schläge. Die gespeicherten Lochwerte und die Stableford-Wertung aktualisieren sich. Das nächste offene Loch wird als Startloch vorgeschlagen.
+Zusammenhängende Ziffern wie 5463 werden als Vorschlag 5,4,6,3 interpretiert und müssen ausdrücklich bestätigt werden. Eine gültige zweistellige Schlagzahl wie 15 wird nicht getrennt; Schlagzahlen über 12 sowie Überschreibungen bereits gespeicherter Werte müssen bestätigt werden. Ungültige, doppelte oder unvollständige explizite Lochangaben werden zurückgewiesen. Mit «Fester Bereich» kann weiterhin eine exakte Anzahl verlangt werden; mit «Ein Loch» wird das Zielloch festgehalten. Die letzte Eingabe lässt sich rückgängig machen, solange die Runde nicht zwischenzeitlich verändert wurde.
+Bei «Alternativ: Browser-Mikrofon» wird ein vollständig und eindeutig erkanntes Diktat nach Ende automatisch gespeichert, sofern keine Mehrdeutigkeit, hohe Schlagzahl oder Überschreibung vorliegt. Dies kann dort ausgeschaltet werden. Ein direkter Klick auf «In Scorekarte eintragen» während eines Browser-Diktats beendet die Aufnahme und übernimmt die endgültigen Ergebnisse. Beim nativen Tastatur-Diktat ist der Klick auf «In Scorekarte eintragen» erforderlich.
 Für Fotoimport eine gut lesbare, möglichst eng zugeschnittene Schlagzeile des ausgewählten Spielers verwenden. Bei mehreren Zeilen die passende auswählen. Eine 9-Loch-Zeile kann explizit den Löchern 1–9 oder 10–18 zugeordnet werden. Totale werden nur bei rechnerischer Übereinstimmung automatisch entfernt. Keine Garantie bei Handschrift, schlecht lesbaren oder leeren Feldern. Die Erkennung speichert das Foto nicht. Die OCR-Bibliothek wird online geladen. Die Spracherkennung hängt vom Browser ab; je nach Browser kann Audio über dessen Spracherkennungsdienst verarbeitet werden. Stableford brutto/netto wird wie bisher automatisch berechnet.
 
 ## Bestehende Funktionen
