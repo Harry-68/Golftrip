@@ -8,7 +8,10 @@ body{background:#f5f6f8;color:#34465b}header{background:#e8eef5;color:#34465b;pa
 
 .voice-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.voice-mode button,.voice-target select{font-size:16px}.voice-target{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.voice-example{font-weight:600;font-size:15px;margin:12px 0 8px}.voice-state{font-weight:650;font-size:13px;color:#697b8c;display:inline-flex;align-items:center;gap:7px}.voice-state:before{content:'';width:9px;height:9px;border-radius:50%;background:#a6b3c0}.voice-state.active{color:#a33a3d}.voice-state.active:before{background:#ba4545}.voice-live{margin:8px 0;color:#34465b;font-size:15px;font-weight:650;min-height:1.2em;overflow-wrap:anywhere}.bulk button:disabled{opacity:.45;cursor:default}.stepper{display:grid;grid-template-columns:50px minmax(60px,1fr) 50px 50px;gap:7px;margin:8px 0}.stepper input{font-size:30px;text-align:center;font-weight:750;padding:6px;min-height:58px}.stepper button{font-size:23px}.single-review h3{margin:0}.photo-import{margin-top:16px;border-top:1px solid #dce5ef;padding-top:12px}.photo-import summary{font-weight:650;color:#34465b;cursor:pointer;padding:10px 0}.voice-target select{padding:9px 5px;min-width:0}.bulk textarea{font-size:16px}
 @media(max-width:380px){.voice-mode button{padding:9px 4px;font-size:14px}.voice-target{grid-template-columns:1fr}.stepper{grid-template-columns:44px minmax(55px,1fr) 44px 44px}.voice-state{font-size:12px}}
-</style><header><small>GOLF TRAVEL EDITION · V6.4</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
+
+.native-score{background:#f7f9fc}.native-context{font-size:15px;font-weight:700;margin:5px 0 12px;color:#34465b}.mode65{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.mode65 button{padding:9px 3px;font-size:14px;min-height:48px}.native-hole{display:flex;flex-direction:column;justify-content:flex-end;background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:9px 12px}.native-hole strong{font-size:22px}.native-hole small{color:#65758b}.native-score textarea{min-height:52px;font-size:18px;line-height:1.4;resize:vertical}.native-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.native-actions button{font-size:14px;min-height:50px;margin-top:8px}.native-focus{display:block;width:100%;min-height:50px;margin-top:8px}.native-help{font-size:12px;margin:8px 0 12px}.native-summary{background:#e4edf6;color:#30485f;padding:12px;border-radius:12px;margin:12px 0;font-weight:750;font-size:17px;overflow-wrap:anywhere}.quick-pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.quick-pad button{min-height:46px;padding:5px;font-size:19px;background:#fff;border:1px solid #d4e0eb}.undo65{width:100%;margin-top:8px}.native-score .draft-review .bulk-actions button{min-height:50px}.native-score .draft-review input{font-size:20px}.native-score .draft-review input#singleScore{font-size:30px}.native-score .photo-import{background:transparent}
+@media(max-width:450px){main{padding:12px 10px 100px}body section{padding:13px}header{padding:20px 15px}header h1{font-size:28px}nav button{font-size:11px;min-width:0}input,textarea,select{font-size:16px!important}.native-score .draft-review input#singleScore{font-size:30px!important}.native-score textarea{font-size:18px!important}.quick-pad{grid-template-columns:repeat(4,minmax(0,1fr))}.mode65 button{font-size:13px!important}.voice-target{grid-template-columns:1fr 1fr}}
+</style><header><small>GOLF TRAVEL EDITION · V6.5</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
 let I=[0,1,2,3,4],D=[0,1,2,3];const $=x=>document.getElementById(x),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fresh=()=>({names:['Harry','Spieler 2','Spieler 3','Spieler 4','Spieler 5'],days:D.map(i=>({date:'',course:'',a:'09:00',b:'09:10',pin:'',drive:'',pinDist:'',driveDist:'',photos:[]})),plan:[],scores:D.map(()=>I.map(()=>Array(18).fill('')))});let s=fresh(),tab=0,d=0,p=0;try{let x=JSON.parse(localStorage.getItem('golfpro26'));if(x&&x.names&&x.days&&x.plan)s=x}catch(e){}
 function save(){try{localStorage.setItem('golfpro26',JSON.stringify(s));if($('status'))$('status').textContent='Lokal gespeichert';return true}catch(e){if($('status'))$('status').textContent='Speicher voll oder nicht verfügbar';return false}}
@@ -79,10 +82,10 @@ function resetAll(){
 const spokenNumbers={
  null:0,eins:1,ein:1,eine:1,einen:1,eis:1,äis:1,ais:1,
  zwei:2,zwo:2,zwöi:2,zwoi:2,zwee:2,
- drei:3,drü:3,drüü:3,drii:3,vier:4,viär:4,vieri:4,
- fünf:5,fuenf:5,füf:5,füüf:5,füünf:5,fünfi:5,
- sechs:6,sächs:6,saechs:6,sechsi:6,
- sieben:7,sibe:7,siibe:7,sibä:7,siebi:7,
+ drei:3,drü:3,drüü:3,drii:3,vier:4,viär:4,vieri:4,vierer:4,
+ fünf:5,fuenf:5,füf:5,füüf:5,füünf:5,fünfi:5,fünfer:5,
+ sechs:6,sächs:6,saechs:6,sechsi:6,sechser:6,
+ sieben:7,siebner:7,sibe:7,siibe:7,sibä:7,siebi:7,
  acht:8,achti:8,neun:9,nün:9,nüün:9,nüni:9,
  zehn:10,zäh:10,zää:10,elf:11,euf:11,zwölf:12,zwoelf:12,
  dreizehn:13,vierzehn:14,fünfzehn:15,fuenfzehn:15,sechzehn:16,siebzehn:17,achtzehn:18,neunzehn:19,zwanzig:20,
@@ -147,13 +150,68 @@ function scoreRows(raw){
  }
  return choices.slice(0,40);
 }
+// Never infer a hole from the position of a missing or merged spoken number.
+function parseDictatedScores(text,q){
+ const normalized=normalizeSpoken(text),explicit=/\bloch\b/.test(normalized);
+ if(!String(text).trim())throw Error('Noch keine Schläge eingegeben.');
+ if(q.mode==='multi'&&(!explicit||normalized.replace(/[,;:!?().\/\n\r]+/g,' ').split(/\s+/).filter(Boolean).filter(t=>!voiceFiller.has(t))[0]!=='loch'))throw Error('Bitte jedes Loch ausdrücklich nennen, z.B. «Loch 1, Schläge 5; Loch 3, Schläge 4».');
+ if(q.mode==='sequence'&&explicit)throw Error('In der Zahlenfolge nur Schläge nennen. Für einzelne Lochnummern «Lochnummern diktieren» wählen.');
+ // A bare 15 is never silently split into hole 1 / score 5.
+ const a=parseSpeech(text,q.start);
+ const holes=a.map((v,i)=>v?i+1:null).filter(Boolean);
+ if(q.mode==='single'){
+  if(holes.length!==1)throw Error('Bitte nur die Schlagzahl für Loch '+q.start+' diktieren.');
+  if(holes[0]!==q.start)throw Error('Diktiert wurde Loch '+holes[0]+', ausgewählt ist Loch '+q.start+'. Bitte Zielloch wählen oder Diktat korrigieren.');
+ }
+ if(q.mode==='multi'){
+  const labels=(normalized.match(/\bloch\b/g)||[]).length;
+  if(holes.length!==labels)throw Error('Nicht jede Schlagzahl hat eine eigene Lochnummer. Bitte «Loch» vor jeder Angabe wiederholen.');
+ }
+ if(q.mode==='sequence'){
+  const expected=q.end-q.start+1;
+  if(holes.length!==expected)throw Error(holes.length+' von '+expected+' Schlagzahlen erkannt. Es wird nichts zugeordnet, solange die Anzahl nicht stimmt. Bitte die Zahlenfolge korrigieren.');
+ }
+ return a;
+}
+let lastVoiceCommit=null;
+function canUndoVoice(){return lastVoiceCommit&&lastVoiceCommit.state===s&&lastVoiceCommit.day===d&&lastVoiceCommit.player===p&&lastVoiceCommit.after.every((v,i)=>s.strokes[d][p][i]===v)}
+function undoVoice(){
+ if(!canUndoVoice())return draftMessage('Die letzte Eingabe ist nicht mehr unverändert. Bitte die betreffende Lochzahl direkt korrigieren.');
+ if(!confirm('Letzte gespeicherte Score-Eingabe rückgängig machen?'))return;
+ let u=lastVoiceCommit,prior=s.strokes[d][p].slice();s.strokes[d][p]=u.before.slice();
+ if(!save()){s.strokes[d][p]=prior;return draftMessage('Speichern fehlgeschlagen.')}
+ lastVoiceCommit=null;stopSpeech();scoreDraft=null;
+ let q=currentDraft();q.start=u.start;q.end=Math.min(18,q.start+8);q.message='Letzte Eingabe rückgängig gemacht.';render();
+}
+function clearVoiceCandidate(q){q.values=Array(18).fill('');q.source='voice';q.validatedText=null;q.alternatives=[];q.live=''}
+function changeSequenceEnd(v){let q=currentDraft();stopSpeech();q.end=Math.max(q.start,Math.min(18,Number(v)));clearVoiceCandidate(q);q.text='';q.message='';render()}
+function pickQuickScore(v){
+ let q=currentDraft();if(q.mode!=='single'||q.listening||q.busy)return;
+ q.text=String(v);q.alternatives=[];let el=$('scoreSpeech');if(el)el.value=q.text;
+ prepareVoiceReview(q);updateNativeReview(q);
+}
+function updateNativeReview(q){
+ let r=$('voiceReview');if(r)r.innerHTML=reviewMarkup(q);
+ let el=$('draftstatus');if(el)el.textContent=q.message;
+ let summary=$('nativeSummary');
+ if(summary){let vals=q.values.map((v,i)=>v?'Loch '+(i+1)+': '+v:'').filter(Boolean);summary.textContent=vals.length?vals.join(' · '):(q.mode==='single'?'Zielloch '+q.start+' · Noch kein bestätigter Vorschlag':'Noch keine eindeutige Zuordnung')}
+ updateVoiceState(q)
+}
+function reviewValueEdit(i,v){let q=currentDraft();q.values[i]=String(v);let summary=$('nativeSummary');if(summary)summary.textContent=q.values.map((x,j)=>x?'Loch '+(j+1)+': '+x:'').filter(Boolean).join(' · ')}
+function liveNativeInput(el){
+ let q=currentDraft();if(q.listening||q.busy)return;
+ q.text=String(el.value);q.alternatives=[];q.live='';
+ if(q.text.trim())prepareVoiceReview(q);else{clearVoiceCandidate(q);q.message=''}
+ updateNativeReview(q)
+}
+
 let preferredSpeechLang='de-CH',preferredVoiceMode='single';
 function nextUnplayed(after=0){
  let vals=s.strokes[d][p],idx=vals.findIndex((v,i)=>i>=after&&!v);
  if(idx<0)idx=vals.findIndex(v=>!v);return idx<0?Math.min(18,Math.max(1,after+1)):idx+1
 }
 function currentDraft(){
- if(!scoreDraft||scoreDraft.state!==s||scoreDraft.day!==d||scoreDraft.player!==p){stopSpeech();scoreDraft={state:s,day:d,player:p,text:'',raw:'',choices:[],values:Array(18).fill(''),message:'',busy:false,start:nextUnplayed(),mode:preferredVoiceMode,lang:preferredSpeechLang,source:'',listening:false,live:'',alternatives:[]}}
+ if(!scoreDraft||scoreDraft.state!==s||scoreDraft.day!==d||scoreDraft.player!==p){stopSpeech();scoreDraft={state:s,day:d,player:p,text:'',raw:'',choices:[],values:Array(18).fill(''),message:'',busy:false,start:nextUnplayed(),end:Math.min(18,nextUnplayed()+8),validatedText:null,mode:preferredVoiceMode,lang:preferredSpeechLang,source:'',listening:false,live:'',alternatives:[]}}
  return scoreDraft;
 }
 function stopSpeech(){if(speechSession){let rec=speechSession;speechSession=null;if(scoreDraft)scoreDraft.listening=false;rec._golfCleanup?.();try{rec.abort()}catch{}}}
@@ -165,55 +223,65 @@ function updateVoiceState(q){
  const more=$('voiceMoreButton');if(more)more.disabled=q.listening||q.busy||!q.text.trim();
  const stop=$('voiceStopButton');if(stop)stop.disabled=!q.listening;
 }
-function changeVoiceMode(mode){let q=currentDraft();stopSpeech();q.mode=mode;preferredVoiceMode=mode;q.live='';q.alternatives=[];q.message='';render()}
-function changeVoiceStart(v){let q=currentDraft();stopSpeech();q.start=Number(v);q.live='';q.alternatives=[];if(q.source==='voice')q.values=Array(18).fill('');render()}
+function changeVoiceMode(mode){let q=currentDraft();if(q.busy)return;stopSpeech();q.mode=mode;preferredVoiceMode=mode;q.text='';clearVoiceCandidate(q);q.message='';render()}
+function changeVoiceStart(v){let q=currentDraft();if(q.busy)return;stopSpeech();q.start=Number(v);q.end=Math.max(q.start,Math.min(18,q.start+8));q.text='';clearVoiceCandidate(q);q.message='';render()}
 function changeVoiceLang(v){let q=currentDraft();stopSpeech();q.lang=v;preferredSpeechLang=v;q.live='';render()}
-function editVoiceText(v){let q=currentDraft();q.text=v;q.live='';q.alternatives=[];if(q.source==='voice'){q.values=Array(18).fill('');let r=$('voiceReview');if(r)r.innerHTML=''}q.message='Text geändert. Zum Übernehmen «Diktat prüfen» wählen.';draftMessage(q.message);updateVoiceState(q)}
-function keyboardDictation(){let q=currentDraft();stopSpeech();q.live='';draftMessage('Tippe auf das Mikrofon der eingeblendeten Tastatur. Anschliessend «Diktat prüfen» wählen.');render();let el=$('scoreSpeech');if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch{}}}
+function editVoiceText(v){liveNativeInput({value:v})}
+function keyboardDictation(){let q=currentDraft();if(q.busy)return;stopSpeech();q.live='';let el=$('scoreSpeech');if(el){el.readOnly=false;el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch{}}draftMessage('Tippe auf das Mikrofon der Tastatur und diktiere. Der Vorschlag erscheint automatisch.');updateVoiceState(q)}
 function reviewMarkup(q){
  if(!q.values.some(Boolean))return '';
- let single=q.source==='voice'&&q.values.filter(Boolean).length===1,k=single?q.values.findIndex(Boolean):-1;
- if(single)return `<div class="draft-review single-review"><h3>Loch ${k+1} · Erkannte Schläge</h3><label class="muted" for="singleScore">Bei Bedarf korrigieren</label><div class="stepper"><button class="alt" onclick="stepVoiceScore(-1)" aria-label="Ein Schlag weniger">−</button><input id="singleScore" class="draft-input" data-hole="${k}" inputmode="text" aria-label="Erkanntes Loch ${k+1}" value="${E(q.values[k])}" oninput="currentDraft().values[${k}]=this.value"><button class="alt" onclick="stepVoiceScore(1)" aria-label="Ein Schlag mehr">+</button><button class="alt" onclick="markVoiceX()">X</button></div><p class="muted">X = Loch gestrichen. Speichern berechnet Stableford neu.</p><div class="bulk-actions"><button onclick="applyScoreDraft()">Speichern &amp; nächstes Loch</button><button class="alt" onclick="discardScoreDraft()">Verwerfen</button></div></div>`;
- return `<div class="draft-review"><h3>Erkannte Schläge kontrollieren</h3><p class="muted">Leere Felder verändern bestehende Schläge nicht. Korrigiere falsche Werte vor dem Speichern.</p><div class="draft-grid">${q.values.map((v,i)=>`<label>Loch ${i+1}<input class="draft-input" data-hole="${i}" aria-label="Erkanntes Loch ${i+1}" value="${E(v)}" placeholder="${E(s.strokes[d][p][i]||'–')}" oninput="currentDraft().values[${i}]=this.value"></label>`).join('')}</div><div class="bulk-actions"><button onclick="applyScoreDraft()">Schläge speichern</button><button class="alt" onclick="discardScoreDraft()">Verwerfen</button></div></div>`
+ let single=q.source==='voice'&&q.mode==='single'&&q.values.filter(Boolean).length===1,k=single?q.values.findIndex(Boolean):-1;
+ if(single)return `<div class="draft-review single-review"><h3>Loch ${k+1} · Erkannte Schläge</h3><label class="muted" for="singleScore">Bei Bedarf korrigieren</label><div class="stepper"><button class="alt" onclick="stepVoiceScore(-1)" aria-label="Ein Schlag weniger">−</button><input id="singleScore" class="draft-input" data-hole="${k}" inputmode="text" aria-label="Erkanntes Loch ${k+1}" value="${E(q.values[k])}" oninput="reviewValueEdit(${k},this.value)"><button class="alt" onclick="stepVoiceScore(1)" aria-label="Ein Schlag mehr">+</button><button class="alt" onclick="markVoiceX()">X</button></div><p class="muted">X = Loch gestrichen. Speichern berechnet Stableford neu.</p><div class="bulk-actions"><button onclick="applyScoreDraft()">Speichern &amp; nächstes Loch</button><button class="alt" onclick="discardScoreDraft()">Verwerfen</button></div></div>`;
+ return `<div class="draft-review"><h3>Erkannte Schläge kontrollieren</h3><p class="muted">Leere Felder verändern bestehende Schläge nicht. Korrigiere falsche Werte vor dem Speichern.</p><div class="draft-grid">${q.values.map((v,i)=>q.source==='voice'&&!v?'':`<label>Loch ${i+1}<input class="draft-input" data-hole="${i}" aria-label="Erkanntes Loch ${i+1}" value="${E(v)}" placeholder="${E(s.strokes[d][p][i]||'–')}" oninput="reviewValueEdit(${i},this.value)"></label>`).join('')}</div><div class="bulk-actions"><button onclick="applyScoreDraft()">Schläge speichern</button><button class="alt" onclick="discardScoreDraft()">Verwerfen</button></div></div>`
 }
-function stepVoiceScore(delta){let q=currentDraft(),el=$('singleScore');if(!el)return;let k=Number(el.dataset.hole),v=Number(el.value);if(!Number.isInteger(v)||v<1)v=1;v=Math.min(30,Math.max(1,v+delta));el.value=String(v);q.values[k]=String(v)}
-function markVoiceX(){let q=currentDraft(),el=$('singleScore');if(!el)return;el.value='X';q.values[Number(el.dataset.hole)]='X'}
+function stepVoiceScore(delta){let q=currentDraft(),el=$('singleScore');if(!el)return;let k=Number(el.dataset.hole),v=Number(el.value);if(!Number.isInteger(v)||v<1)v=1;v=Math.min(30,Math.max(1,v+delta));el.value=String(v);q.values[k]=String(v);let sm=$('nativeSummary');if(sm)sm.textContent='Loch '+(k+1)+': '+v}
+function markVoiceX(){let q=currentDraft(),el=$('singleScore');if(!el)return;el.value='X';q.values[Number(el.dataset.hole)]='X';let sm=$('nativeSummary');if(sm)sm.textContent='Loch '+(Number(el.dataset.hole)+1)+': X'}
 function scoreTools(){
- let q=currentDraft(),single=q.mode==='single';
- return `<div class="bulk"><h3>Schläge per Sprache erfassen</h3><p class="muted">${N(p)} · Tag ${d+1}. Sprich die Anzahl Schläge, nicht die Stableford-Punkte.</p>
- <div class="voice-mode"><button class="${single?'':'alt'}" aria-pressed="${single}" onclick="changeVoiceMode('single')">Loch für Loch</button><button class="${!single?'':'alt'}" aria-pressed="${!single}" onclick="changeVoiceMode('multi')">Mehrere Löcher</button></div>
- <div class="voice-target"><div><label for="scoreStart">${single?'Aktuelles Loch':'Startloch bei Zahlenfolge'}</label><select id="scoreStart" onchange="changeVoiceStart(this.value)" ${q.listening?'disabled':''}>${Array.from({length:18},(_,i)=>`<option value="${i+1}" ${q.start===i+1?'selected':''}>Loch ${i+1}${s.strokes[d][p][i]?' · '+E(s.strokes[d][p][i]):''}</option>`).join('')}</select></div><div><label for="voiceLang">Sprache</label><select id="voiceLang" onchange="changeVoiceLang(this.value)" ${q.listening?'disabled':''}><option value="de-CH" ${q.lang==='de-CH'?'selected':''}>Deutsch (Schweiz)</option><option value="de-DE" ${q.lang==='de-DE'?'selected':''}>Deutsch (Deutschland)</option></select></div></div>
- <p class="voice-example">${single?'Sag zum Beispiel: «fünf Schläge»':'Sag zum Beispiel: «fünf, vier, sechs, drei» oder «Loch 1 fünf, Loch 3 sechs»'}</p>
- <div class="voice-state ${q.listening?'active':''}" id="voiceState" role="status">${q.listening?'Mikrofon aktiv':'Mikrofon aus'}</div>
- <div class="bulk-actions"><button id="voiceStartButton" type="button" onclick="dictateScores(false)" ${q.listening||q.busy?'disabled':''}>${q.text?'Neu diktieren':'Mikrofon starten'}</button><button class="alt" id="voiceStopButton" type="button" onclick="finishSpeech()" ${!q.listening?'disabled':''}>Diktat beenden</button></div>
- ${!single?`<button class="alt" id="voiceMoreButton" type="button" onclick="dictateScores(true)" ${q.listening||q.busy||!q.text.trim()?'disabled':''}>Weiter diktieren</button>`:''}
- <p class="voice-live" id="voiceLive" aria-live="polite">${E(q.live)}</p>
- <label for="scoreSpeech">Erkannter Text / Tastatur-Diktat</label><textarea id="scoreSpeech" rows="${single?2:3}" placeholder="${single?'z.B. fünf':'z.B. 5, 4, 6, 3'}" oninput="editVoiceText(this.value)" ${q.listening?'readonly':''}>${E(q.text)}</textarea>
- <div class="bulk-actions"><button type="button" onclick="previewSpeech()" ${q.listening?'disabled':''}>Diktat prüfen</button><button type="button" class="alt" onclick="keyboardDictation()">Tastatur-Diktat</button></div>
- <p class="muted">Falls das Browser-Mikrofon nicht funktioniert, nutze die Diktierfunktion deiner Tastatur im Textfeld. Die Sprache wird durch den Browser erkannt; Internet und Mikrofonfreigabe können notwendig sein.</p>
- ${q.alternatives.length?`<label for="voiceAlternative">Andere mögliche Erkennung</label><select id="voiceAlternative"><option value="">Bitte wählen</option>${q.alternatives.map((v,i)=>`<option value="${i}">${E(v)}</option>`).join('')}</select><button class="alt" onclick="selectVoiceAlternative()">Erkennung prüfen</button>`:''}
+ let q=currentDraft(),single=q.mode==='single',seq=q.mode==='sequence',multi=q.mode==='multi';
+ let holeOpts=(lo,hi,chosen,withValues=false)=>Array.from({length:hi-lo+1},(_,i)=>{let n=i+lo;return `<option value="${n}" ${chosen===n?'selected':''}>Loch ${n}${withValues&&s.strokes[d][p][n-1]?' · '+E(s.strokes[d][p][n-1]):''}</option>`}).join('');
+ return `<div class="bulk native-score"><h3>Score diktieren</h3>
+ <div class="native-context">${N(p)} · Tag ${d+1}</div>
+ <div class="mode65">
+ <button class="${single?'':'alt'}" aria-pressed="${single}" onclick="changeVoiceMode('single')">Ein Loch</button>
+ <button class="${multi?'':'alt'}" aria-pressed="${multi}" onclick="changeVoiceMode('multi')">Lochnummern</button>
+ <button class="${seq?'':'alt'}" aria-pressed="${seq}" onclick="changeVoiceMode('sequence')">Zahlenfolge</button>
+ </div>
+ ${!multi?`<div class="voice-target"><div><label for="scoreStart">${single?'Zielloch':'Von'}</label><select id="scoreStart" onchange="changeVoiceStart(this.value)" ${q.listening?'disabled':''}>${holeOpts(1,18,q.start,true)}</select></div>${seq?`<div><label for="scoreEnd">Bis</label><select id="scoreEnd" onchange="changeSequenceEnd(this.value)" ${q.listening?'disabled':''}>${holeOpts(q.start,18,q.end)}</select></div>`:`<div class="native-hole"><small>Ausgewählt</small><strong>Loch ${q.start}</strong></div>`}</div>`:''}
+ <p class="voice-example">${single?'Sag nur die Schläge: «fünf Schläge».':multi?'Sage jede Lochnummer und Schlagzahl: «Loch eins, Schläge fünf. Loch drei, Schläge vier».':`Diktiere genau ${q.end-q.start+1} Zahlen für Loch ${q.start} bis ${q.end}, z.B. «fünf, vier, sechs».`}</p>
+ <label for="scoreSpeech">Diktatfeld</label><textarea id="scoreSpeech" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" rows="${single?1:3}" placeholder="${single?'z.B. fünf Schläge':multi?'Loch 1 Schläge 5; Loch 3 Schläge 4':'5, 4, 6, …'}" oninput="if(!event.isComposing)liveNativeInput(this)" oncompositionend="liveNativeInput(this)" ${q.listening||q.busy?'readonly':''}>${E(q.text)}</textarea>
+ <div class="native-actions"><button class="native-focus" type="button" onclick="keyboardDictation()" ${q.listening?'disabled':''}>Tastatur zum Diktieren öffnen</button><button class="alt" type="button" onclick="previewSpeech()" ${q.listening?'disabled':''}>Text prüfen</button></div>
+ <p class="muted native-help">Tippe auf das Mikrofon der iPhone-Tastatur. Der Vorschlag erscheint automatisch. Sprich deutlich Hochdeutsch, falls Zahlen im Dialekt falsch erkannt werden.</p>
+ <div class="native-summary" id="nativeSummary" aria-live="polite">${E(q.values.map((v,i)=>v?'Loch '+(i+1)+': '+v:'').filter(Boolean).join(' · ')||(single?'Zielloch '+q.start+' · Noch keine Schlagzahl':'Noch keine eindeutige Zuordnung'))}</div>
+ ${single?`<div class="quick-pad" aria-label="Schlagzahl korrigieren">${['1','2','3','4','5','6','7','8','9','10','11','X'].map(v=>`<button class="alt" onclick="pickQuickScore('${v}')" ${q.listening||q.busy?'disabled':''} aria-label="${v==='X'?'Loch gestrichen':v+' Schläge'}">${v}</button>`).join('')}</div>`:''}
  <p class="muted" id="draftstatus" role="status" aria-live="polite">${E(q.message)}</p>
  <div id="voiceReview">${reviewMarkup(q)}</div>
+ ${canUndoVoice()?`<button class="alt undo65" onclick="undoVoice()">Letzte Eingabe rückgängig</button>`:''}
+ <details class="photo-import" ${q.listening||q.alternatives.length?'open':''}><summary>Alternativ: Browser-Mikrofon</summary>
+ <label for="voiceLang">Erkennungssprache</label><select id="voiceLang" onchange="changeVoiceLang(this.value)" ${q.listening?'disabled':''}><option value="de-CH" ${q.lang==='de-CH'?'selected':''}>Deutsch (Schweiz)</option><option value="de-DE" ${q.lang==='de-DE'?'selected':''}>Deutsch (Deutschland)</option></select>
+ <div class="voice-state ${q.listening?'active':''}" id="voiceState" role="status">${q.listening?'Mikrofon aktiv':'Mikrofon aus'}</div>
+ <div class="bulk-actions"><button id="voiceStartButton" type="button" onclick="dictateScores(false)" ${q.listening||q.busy?'disabled':''}>Mikrofon starten</button><button class="alt" id="voiceStopButton" type="button" onclick="finishSpeech()" ${!q.listening?'disabled':''}>Diktat beenden</button></div>
+ ${!single?`<button class="alt" id="voiceMoreButton" type="button" onclick="dictateScores(true)" ${q.listening||q.busy||!q.text.trim()?'disabled':''}>Weiter diktieren</button>`:''}
+ <p class="voice-live" id="voiceLive" aria-live="polite">${E(q.live)}</p>
+ ${q.alternatives.length?`<label for="voiceAlternative">Andere mögliche Erkennung</label><select id="voiceAlternative"><option value="">Bitte wählen</option>${q.alternatives.map((v,i)=>`<option value="${i}">${E(v)}</option>`).join('')}</select><button class="alt" onclick="selectVoiceAlternative()">Erkennung prüfen</button>`:''}
+ <button class="alt" type="button" onclick="previewSpeech()" ${q.listening?'disabled':''}>Diktat erneut prüfen</button>
+ </details>
  <details class="photo-import" ${q.raw||q.busy?'open':''}><summary>Scorekarte per Foto einlesen</summary>
  <label for="playedCard">Ausgefüllte Scorekarte fotografieren oder auswählen</label><input type="file" id="playedCard" accept="image/*" onchange="importPlayedCard(this)" ${q.busy||q.listening?'disabled':''}>
- <p class="muted">Am besten nur die Zeile mit den Schlägen des gewählten Spielers fotografieren. Die Erkennung benötigt beim Laden Internet. Das Foto wird nicht gespeichert. Handschrift kann fehlerhaft erkannt werden.</p>
+ <p class="muted">Am besten nur die Schlagzeile des gewählten Spielers fotografieren. Foto wird nicht gespeichert. Handschrift kann fehlerhaft erkannt werden.</p>
  ${q.raw?`<label for="ocrText">Erkannter Text (bearbeitbar)</label><textarea rows="4" id="ocrText" oninput="currentDraft().raw=this.value">${E(q.raw)}</textarea><button class="alt" onclick="reparseOCR()">Zahlenzeilen suchen</button>`:''}
- ${q.choices.length?`<label for="scoreRow">Erkannte Schlagzeile auswählen</label><select id="scoreRow"><option value="">Bitte auswählen</option>${q.choices.map((c,i)=>`<option value="${i}">${E(c.label)}: ${E(c.values.join(' · '))}</option>`).join('')}</select><button class="alt" onclick="selectScoreRow()">Ausgewählte Zeile prüfen</button>`:''}
+ ${q.choices.length?`<label for="ocrStart">Zielloch bei 9-Loch-Zeile</label><select id="ocrStart" onchange="currentDraft().ocrStart=Number(this.value)"><option value="1" ${(q.ocrStart||1)===1?'selected':''}>Löcher 1–9</option><option value="10" ${q.ocrStart===10?'selected':''}>Löcher 10–18</option></select><label for="scoreRow">Erkannte Schlagzeile auswählen</label><select id="scoreRow"><option value="">Bitte auswählen</option>${q.choices.map((c,i)=>`<option value="${i}">${E(c.label)}: ${E(c.values.join(' · '))}</option>`).join('')}</select><button class="alt" onclick="selectScoreRow()">Ausgewählte Zeile prüfen</button>`:''}
  </details></div>`
 }
 function prepareVoiceReview(q){
- q.source='voice';q.values=Array(18).fill('');
- try{
-  let incoming=parseSpeech(q.text,q.start),count=incoming.filter(Boolean).length;q.values=incoming;
-  if(count>1&&q.mode==='single'){q.mode='multi';preferredVoiceMode='multi'}
-  q.message=count===1?'Ein Loch erkannt. Bitte die Schlagzahl bestätigen.':count+' Löcher erkannt. Bitte die Zuordnung und Werte kontrollieren.';
-  return true
- }catch(e){q.message=e.message;return false}
+ q.source='voice';q.values=Array(18).fill('');q.validatedText=null;
+ try{let incoming=parseDictatedScores(q.text,q),count=incoming.filter(Boolean).length;q.values=incoming;q.validatedText=q.text;
+ q.message=count===1?'Zielloch und Schlagzahl kontrollieren, danach speichern.':count+' Löcher eindeutig erkannt. Bitte alle Werte kontrollieren.';let high=incoming.map((v,i)=>Number(v)>12?'Loch '+(i+1)+': '+v:'').filter(Boolean);if(high.length)q.message+=' Achtung, hohe Schlagzahl: '+high.join(', ')+'.';
+ return true}catch(e){q.message=e.message;return false}
 }
-function previewSpeech(){let q=currentDraft();stopSpeech();q.live='';prepareVoiceReview(q);render()}
-function selectVoiceAlternative(){let q=currentDraft(),v=$('voiceAlternative').value;if(v==='')return;q.text=q.alternatives[Number(v)];q.alternatives=[];previewSpeech()}
+function previewSpeech(){let q=currentDraft();stopSpeech();let el=$('scoreSpeech');if(el&&typeof el.value==='string')q.text=el.value;q.live='';prepareVoiceReview(q);render()}
+function selectVoiceAlternative(){let q=currentDraft(),v=$('voiceAlternative').value;if(v==='')return;q.text=q.alternatives[Number(v)];q.alternatives=[];let el=$('scoreSpeech');if(el)el.value=q.text;previewSpeech()}
 function voiceLivePreview(q,words,interim){
- try{let a=parseSpeech(words,q.start);let h=a.map((v,i)=>v?'L'+(i+1)+': '+v:'').filter(Boolean);q.live=(interim?'Vorläufig: ':'Erkannt: ')+h.join('  ·  ')}
+ try{let a=parseDictatedScores(words,q);let h=a.map((v,i)=>v?'L'+(i+1)+': '+v:'').filter(Boolean);q.live=(interim?'Vorläufig: ':'Erkannt: ')+h.join('  ·  ')}
  catch{q.live=(interim?'Vorläufig verstanden: ':'Verstanden: ')+words}
  updateVoiceState(q)
 }
@@ -228,7 +296,7 @@ function dictateScores(append=false){
  let rec,startTimer,stopTimer;
  const clearTimers=()=>{clearTimeout(startTimer);clearTimeout(stopTimer)};
  try{
-  rec=new Recognition();speechSession=rec;rec.lang=q.lang;rec.continuous=q.mode==='multi';rec.interimResults=true;rec.maxAlternatives=3;
+  rec=new Recognition();speechSession=rec;rec.lang=q.lang;rec.continuous=q.mode!=='single';rec.interimResults=true;rec.maxAlternatives=3;
   rec._golfCleanup=clearTimers;
   rec.onstart=()=>{if(active()){clearTimeout(startTimer);q.message='Ich höre zu. Sprich die Schläge deutlich und mache kurze Pausen.';draftMessage(q.message);updateVoiceState(q)}};
   rec.onresult=e=>{
@@ -265,10 +333,10 @@ function dictateScores(append=false){
    q.live='';
    if(lastFinal){
     // Only offer alternatives. Never replace a number automatically.
-    const base=finalized.slice();for(let i=0;i<altByIndex.length;i++)for(const alt of altByIndex[i]||[]){let variant=base.slice();variant[i]=alt;let candidate=[prefix,variant.filter(Boolean).join(' ')].filter(Boolean).join(' ');try{parseSpeech(candidate,q.start);if(candidate!==q.text&&!q.alternatives.includes(candidate))q.alternatives.push(candidate)}catch{}}
+    const base=finalized.slice();for(let i=0;i<altByIndex.length;i++)for(const alt of altByIndex[i]||[]){let variant=base.slice();variant[i]=alt;let candidate=[prefix,variant.filter(Boolean).join(' ')].filter(Boolean).join(' ');try{parseDictatedScores(candidate,q);if(candidate!==q.text&&!q.alternatives.includes(candidate))q.alternatives.push(candidate)}catch{}}
     q.alternatives=q.alternatives.slice(0,6);
-    const ok=prepareVoiceReview(q);if(interim.some(Boolean)){q.text=[prefix,lastVisible].filter(Boolean).join(' ');q.values=Array(18).fill('');q.message='Ein Teil war noch nicht endgültig erkannt. Bitte den ganzen Text kontrollieren und «Diktat prüfen» wählen.'}
-    else if(ok&&q.mode==='multi'&&!ending)q.message+=' Du kannst mit «Weiter diktieren» weitere Löcher ergänzen.';
+    const ok=prepareVoiceReview(q);if(interim.some(Boolean)){q.text=[prefix,lastVisible].filter(Boolean).join(' ');q.values=Array(18).fill('');q.validatedText=null;q.message='Ein Teil war noch nicht endgültig erkannt. Bitte den ganzen Text kontrollieren und «Diktat prüfen» wählen.'}
+    else if(ok&&q.mode!=='single'&&!ending)q.message+=' Du kannst mit «Weiter diktieren» weitere Löcher ergänzen.';
     if(error)q.message=error+' Bisherige Erkennung: '+q.message;
    }else if(received){q.message='Die Erkennung war noch nicht abgeschlossen. Bitte Text kontrollieren und «Diktat prüfen» wählen.'}
    else q.message=error||'Keine Schläge erkannt. Starte das Mikrofon erneut oder nutze «Tastatur-Diktat».';
@@ -282,7 +350,7 @@ function dictateScores(append=false){
 function finishSpeech(){if(speechSession){try{speechSession._golfEnding?.();speechSession.stop()}catch{stopSpeech();render()}}else draftMessage('Kein aktives Diktat.')}
 function useChoices(q){q.source='photo';q.values=Array(18).fill('');q.choices=scoreRows(q.raw);q.message=q.choices.length?'Zeile mit den Schlägen auswählen. Loch-Zuordnung und Werte kontrollieren.':'Keine vollständige 9- oder 18-Loch-Zeile erkannt. Erkannten Text korrigieren oder die Schlagzeile separat fotografieren.';if(q.choices.length===1&&q.choices[0].values.length===18){q.values=q.choices[0].values.slice();q.message='Eine 18-Loch-Zeile erkannt. Bitte prüfen, ob sie zu diesem Spieler gehört.'}}
 function reparseOCR(){let q=currentDraft();useChoices(q);render()}
-function selectScoreRow(){let q=currentDraft(),v=$('scoreRow').value;if(v==='')return draftMessage('Bitte zuerst eine Zahlenzeile auswählen.');let row=q.choices[Number(v)];if(!row)return;let start=row.values.length===18?1:q.start;if(start+row.values.length>19)return draftMessage('Zu viele Werte für das gewählte Startloch.');let a=Array(18).fill('');q.source='photo';row.values.forEach((x,i)=>a[start+i-1]=x);q.values=a;q.message='Zeile für Loch '+start+' bis '+(start+row.values.length-1)+' zur Kontrolle übernommen.';render()}
+function selectScoreRow(){let q=currentDraft(),v=$('scoreRow').value;if(v==='')return draftMessage('Bitte zuerst eine Zahlenzeile auswählen.');let row=q.choices[Number(v)];if(!row)return;let start=row.values.length===18?1:(q.ocrStart||1);if(start+row.values.length>19)return draftMessage('Zu viele Werte für das gewählte Startloch.');let a=Array(18).fill('');q.source='photo';row.values.forEach((x,i)=>a[start+i-1]=x);q.values=a;q.message='Zeile für Loch '+start+' bis '+(start+row.values.length-1)+' zur Kontrolle übernommen.';render()}
 async function importPlayedCard(input){
  let f=input.files[0];if(!f)return;let q=currentDraft(),request=++importSequence,worker;stopSpeech();
  q.busy=true;q.message='Texterkennung lädt …';render();
@@ -305,18 +373,26 @@ async function importPlayedCard(input){
  finally{if(worker)try{await worker.terminate()}catch{}q.busy=false;if(active())render()}
 }
 function applyScoreDraft(){
- let q=currentDraft(),values=q.values.map(scoreValue);
+ let q=currentDraft();if(q.listening||q.busy)return draftMessage('Bitte zuerst das Diktat bzw. den Fotoimport beenden.');
+ if(q.source==='voice'){
+  let el=$('scoreSpeech');
+  if(el&&typeof el.value==='string'&&el.value!==q.text){q.text=el.value;prepareVoiceReview(q);q.message='Diktat wurde noch verändert. '+q.message;updateNativeReview(q);return}
+  if(q.validatedText!==q.text)return draftMessage('Dieser Text ist noch nicht eindeutig geprüft.');
+ }
+ let values=q.values.map(scoreValue);
  if(values.some(v=>v===null))return draftMessage('Bitte nur 1–30 oder X eintragen.');
  if(!values.some(Boolean))return draftMessage('Keine neuen Schläge vorhanden.');
+ if(q.source==='voice'){let high=values.map((v,i)=>Number(v)>12?'Loch '+(i+1)+': '+v:'').filter(Boolean);if(high.length&&!confirm('Hohe Schlagzahl erkannt: '+high.join(', ')+'. Stimmt das?'))return;}
  const prev=s.strokes[d][p].slice(),n=values.filter((v,i)=>v&&prev[i]&&v!==prev[i]).length;
  if(n&&!confirm(n+' bereits erfasste Lochwerte überschreiben?'))return;
  values.forEach((v,i)=>{if(v)s.strokes[d][p][i]=v});
  if(!save()){s.strokes[d][p]=prev;draftMessage('Speichern fehlgeschlagen. Speicher prüfen oder Backup exportieren.');return}
- let last=values.reduce((k,v,i)=>v?i+1:k,0),one=q.source==='voice'&&values.filter(Boolean).length===1;
- stopSpeech();scoreDraft=null;let freshDraft=currentDraft();freshDraft.mode=one?'single':q.mode;freshDraft.lang=q.lang;freshDraft.start=nextUnplayed(last);freshDraft.message=values.filter(Boolean).length+' Lochwerte gespeichert. '+(s.strokes[d][p].every(Boolean)?'Alle 18 Löcher erfasst.':'Nächstes offenes Loch: '+freshDraft.start+'.');
+ lastVoiceCommit={state:s,day:d,player:p,start:q.start,before:prev,after:s.strokes[d][p].slice()};
+ let last=values.reduce((k,v,i)=>v?i+1:k,0),one=q.source==='voice'&&q.mode==='single';
+ stopSpeech();scoreDraft=null;let freshDraft=currentDraft();freshDraft.mode=one?'single':q.mode;freshDraft.lang=q.lang;freshDraft.start=nextUnplayed(last);freshDraft.end=Math.min(18,freshDraft.start+Math.max(0,q.end-q.start));freshDraft.message=values.filter(Boolean).length+' Lochwerte gespeichert. '+(s.strokes[d][p].every(Boolean)?'Alle 18 Löcher erfasst.':'Nächstes offenes Loch: '+freshDraft.start+'.');
  render();
 }
-function discardScoreDraft(){importSequence++;let old=currentDraft();stopSpeech();scoreDraft=null;let q=currentDraft();q.start=old.start;q.mode=old.mode;q.lang=old.lang;q.message='Vorschlag verworfen.';render()}
+function discardScoreDraft(){importSequence++;let old=currentDraft();stopSpeech();scoreDraft=null;let q=currentDraft();q.start=old.start;q.end=old.end;q.mode=old.mode;q.lang=old.lang;q.message='Vorschlag verworfen.';render()}
 
 migrate();if(s.plan.length===D.length)render();else generate();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
