@@ -1,4 +1,4 @@
-# Harry’s Golftrip V7.1 Cloud – persönlich konfiguriert
+# Harry’s Golftrip V7.2 Cloud – persönlich konfiguriert
 
 ## Update
 1. In der bisherigen App unter Setup ein Backup exportieren.
@@ -35,7 +35,7 @@ Die verfügbaren Teilen- und Druckoptionen hängen vom Gerät ab. Ein AirPrint-k
 
 ## Cloud einrichten (bereits erledigt für Harrys Projekt)
 
-Die Project URL und der öffentliche Publishable Key sind in der V7.1 bereits hinterlegt. Du musst auf deinen Geräten nur noch deine eigene E-Mail-Adresse und dein persönliches Passwort eingeben. Das zuvor ausgeführte SQL-Skript befindet sich im ursprünglichen V7.0-Paket. Die nachfolgenden Schritte 1–2 dokumentieren die Einrichtung zur späteren Referenz.
+Die Project URL und der öffentliche Publishable Key sind in der V7.2 bereits hinterlegt. Du musst auf deinen Geräten nur noch deine eigene E-Mail-Adresse und dein persönliches Passwort eingeben. Das zuvor ausgeführte SQL-Skript befindet sich im ursprünglichen V7.0-Paket. Die nachfolgenden Schritte 1–2 dokumentieren die Einrichtung zur späteren Referenz.
 
 ### 1. Eigenes Supabase-Projekt erstellen
 1. https://supabase.com/dashboard öffnen, anmelden und ein neues Projekt erstellen (z.B. Harrys Golftrip). Wenn angeboten, eine europäische Datenregion wählen.
@@ -48,14 +48,14 @@ Offizielle Hilfe: https://supabase.com/docs/guides/getting-started/api-keys und 
 
 ### 2. App aktualisieren
 Auf allen Geräten vorher ein lokales Backup der jeweiligen Reise erstellen (Setup > Speichern unter).
-Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V7.1 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
+Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V7.2 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
 
 ### 3. Erstes Gerät (mit dem richtigen, aktuellsten Datenstand)
 Cloud-Status im App-Kopf oder Setup öffnen. Project URL und Publishable key sind bereits vorkonfiguriert. Mit dem in Schritt 1 erstellten Benutzer anmelden. Die App zeigt beim ersten Abgleich eine Auswahl an: Wenn noch kein Cloud-Datenstand existiert, «Dieses Gerät übernehmen» wählen. Damit wird die vorhandene Reise in deinem privaten Cloud-Konto gespeichert.
 Wenn bereits Daten in der Cloud liegen, vor der Wahl beide Versionen prüfen und bei Bedarf sichern.
 
 ### 4. Weitere Geräte
-Auf iPhone und iPad ebenfalls V7.1 öffnen und dich mit derselben E-Mail und demselben Passwort anmelden. Die Project URL und der Publishable Key sind bereits hinterlegt. Bei der ersten Verbindung mit vorhandenen Cloud-Daten und abweichendem lokalem Stand «Cloud-Stand laden» wählen (vorher lokale Daten bei Bedarf sichern). Kein neues Benutzerkonto anlegen, denn jeder Benutzer hat seinen eigenen geschützten Datenstand.
+Auf iPhone und iPad ebenfalls V7.2 öffnen und dich mit derselben E-Mail und demselben Passwort anmelden. Die Project URL und der Publishable Key sind bereits hinterlegt. Bei der ersten Verbindung mit vorhandenen Cloud-Daten und abweichendem lokalem Stand «Cloud-Stand laden» wählen (vorher lokale Daten bei Bedarf sichern). Kein neues Benutzerkonto anlegen, denn jeder Benutzer hat seinen eigenen geschützten Datenstand.
 
 Auf Wunsch kann der öffentliche Project-URL/Publishable-Key in der Zeile CLOUD_DEFAULT im index.html vorkonfiguriert werden, damit auf weiteren Geräten nur noch die Anmeldung nötig ist. Kein Passwort oder Secret Key in diese Datei schreiben.
 
@@ -69,3 +69,7 @@ Auf Wunsch kann der öffentliche Project-URL/Publishable-Key in der Zeile CLOUD_
 - Supabase-Plan, Speicher, Transfer-Limits und allfällige Kosten im eigenen Dashboard überprüfen. Eine inaktive oder pausierte Datenbank kann nicht synchronisieren; lokale Daten verbleiben auf dem Gerät.
 
 Die Version wurde mit simuliertem Supabase-API-Server in mehreren getrennten Geräte-Speichern getestet. Ein echter Supabase-Account und physische iOS-Geräte wurden noch nicht getestet.
+
+## HS-Golf-Logo (V7.2)
+Das persönliche Logo erscheint als App-Symbol und im App-Kopf. Die Cloud-Verbindung und die bestehenden Daten bleiben unverändert.
+Alle sieben Dateien wie gewohnt über GitHub aktualisieren. Das vorhandene Symbol auf dem iPhone- oder iPad-Home-Bildschirm wird möglicherweise von iOS zwischengespeichert. Falls es nach dem Update noch alt aussieht, zuerst die Golftrip-Daten sichern und die Cloud-Synchronisation überprüfen. Erst danach bei Bedarf das alte Home-Bildschirm-Symbol entfernen und die aktualisierte App in Safari erneut zum Home-Bildschirm hinzufügen. Die neue Installationskennung und der Versionscache sind aktualisiert. Das PDF-Layout ist unverändert.
