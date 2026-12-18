@@ -1,4 +1,4 @@
-# Harry’s Golftrip V6.6
+# Harry’s Golftrip V6.7
 
 ## Update
 1. In der bisherigen App unter Setup ein Backup exportieren.
@@ -22,4 +22,12 @@ Bei «Alternativ: Browser-Mikrofon» wird ein vollständig und eindeutig erkannt
 Für Fotoimport eine gut lesbare, möglichst eng zugeschnittene Schlagzeile des ausgewählten Spielers verwenden. Bei mehreren Zeilen die passende auswählen. Eine 9-Loch-Zeile kann explizit den Löchern 1–9 oder 10–18 zugeordnet werden. Totale werden nur bei rechnerischer Übereinstimmung automatisch entfernt. Keine Garantie bei Handschrift, schlecht lesbaren oder leeren Feldern. Die Erkennung speichert das Foto nicht. Die OCR-Bibliothek wird online geladen. Die Spracherkennung hängt vom Browser ab; je nach Browser kann Audio über dessen Spracherkennungsdienst verarbeitet werden. Stableford brutto/netto wird wie bisher automatisch berechnet.
 
 ## Bestehende Funktionen
-Alle V6.2-Funktionen bleiben enthalten, ausser der bisherigen Fotoablage für gespielte Scorekarten, die durch Score-Erkennung ersetzt wurde. Fotos des Tages unter Extras sind unverändert. Rangliste: Brutto oder Netto auswählen und drucken (alle Tageswertungen). PDF- und Fotoimport von Platzdaten unter Plätze weiterhin vorhanden.
+Alle V6.2-Funktionen bleiben enthalten, ausser der bisherigen Fotoablage für gespielte Scorekarten, die durch Score-Erkennung ersetzt wurde. Fotos des Tages unter Extras sind unverändert. Rangliste: Brutto oder Netto auswählen und ein PDF mit Gesamtwertung und allen Tageswertungen erstellen. PDF- und Fotoimport von Platzdaten unter Plätze weiterhin vorhanden.
+
+## Ranglisten als PDF (V6.7)
+Unter Rangliste Netto oder Brutto wählen. Das PDF enthält die Gesamtwertung und sämtliche einzelnen Tageswertungen mit Datum, Golfplatz, Spielern, gewerteten Löchern und Stableford-Punkten. Es wird lokal auf dem Gerät ohne Internet und ohne externen PDF-Dienst erzeugt. Das Format ist A4 quer; bei vielen Tagen wird die Gesamtwertung auf mehrere Tabellen verteilt, jeweils mit dem Gesamttotal über alle Tage.
+- PDF teilen / drucken: Auf iPad/iPhone im System-Teilen-Menü Drucken (AirPrint), In Dateien sichern oder eine andere angebotene App wählen. Unterstützt der Browser das Teilen von Dateien nicht, wird stattdessen die PDF heruntergeladen.
+- PDF speichern unter …: Auf unterstützten PC-Browsern Speicherort wählen; auf iPad/iPhone In Dateien sichern im Teilen-Menü wählen.
+- PDF herunterladen: Alternativ die Datei herunterladen, in Dateien öffnen und über Teilen > Drucken ausgeben. Der Speicherort richtet sich nach dem Browser.
+- Browser-Druck: Bisheriger direkter Druck als zusätzliche Option, vor allem für PC/Mac. Für iPad/iPhone ist der PDF-Weg empfohlen.
+Die verfügbaren Teilen- und Druckoptionen hängen vom Gerät ab. Ein AirPrint-kompatibler Drucker ist für AirPrint erforderlich. Schweizer und westeuropäische Akzente werden im PDF unterstützt; nicht in der Standardschrift enthaltene Zeichen werden soweit möglich umgeschrieben.

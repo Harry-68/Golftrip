@@ -14,7 +14,7 @@ body{background:#f5f6f8;color:#34465b}header{background:#e8eef5;color:#34465b;pa
 
 .auto-insert66{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.35}.auto-insert66 input{width:22px;min-height:auto;height:22px;flex:none}.saved-card{background:#fff;border:1px solid #dce5ef;border-radius:13px;padding:10px;margin:12px 0}.saved-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;margin-bottom:7px}.saved-hole-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.saved-hole-grid .saved-hole{display:flex;min-width:0;min-height:45px;padding:3px 0;align-items:center;justify-content:center;flex-direction:column;background:#f3f5f8;color:#63778b;border:1px solid #dfe5eb;border-radius:8px;font-size:14px}.saved-hole small{font-size:10px}.saved-hole strong{font-size:17px}.saved-hole-grid .done{background:#e2edf6;color:#304c65}.saved-hole-grid .selected{border:2px solid #526d8b;background:#f4f7fa}.saved-confirm{margin:8px 0 0;color:#285e44;font-size:13px;font-weight:750;overflow-wrap:anywhere}.commit66{width:100%;min-height:56px!important;margin-top:8px;font-size:18px!important;background:#526d8b;color:#fff}.native-actions .native-focus{width:auto}.native-summary{font-size:15px}.native-actions{grid-template-columns:1fr 1fr}.native-actions button{margin-top:5px}.native-score .saved-hole{cursor:pointer}
 @media(max-width:420px){.saved-hole-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.commit66{font-size:17px!important}.saved-hole-grid .saved-hole{min-height:44px}.voice-target select{font-size:15px!important}}
-</style><header><small>GOLF TRAVEL EDITION · V6.6</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
+</style><header><small>GOLF TRAVEL EDITION · V6.7</small><h1>Harry's Golftrip</h1><span id="summary"></span></header><main id="main"></main><nav id="nav"></nav><script>
 let I=[0,1,2,3,4],D=[0,1,2,3];const $=x=>document.getElementById(x),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fresh=()=>({names:['Harry','Spieler 2','Spieler 3','Spieler 4','Spieler 5'],days:D.map(i=>({date:'',course:'',a:'09:00',b:'09:10',pin:'',drive:'',pinDist:'',driveDist:'',photos:[]})),plan:[],scores:D.map(()=>I.map(()=>Array(18).fill('')))});let s=fresh(),tab=0,d=0,p=0;try{let x=JSON.parse(localStorage.getItem('golfpro26'));if(x&&x.names&&x.days&&x.plan)s=x}catch(e){}
 function save(){try{localStorage.setItem('golfpro26',JSON.stringify(s));if($('status'))$('status').textContent='Lokal gespeichert';return true}catch(e){if($('status'))$('status').textContent='Speicher voll oder nicht verfügbar';return false}}
@@ -30,11 +30,148 @@ const N=i=>E(s.names[i]||'Spieler '+(i+1)),total=(d,p)=>Array.from({length:18},(
 function field(label,path,value,type='text'){return `<div><label>${label}</label><input type="${type}" step="any" value="${E(value)}" onchange='set(${JSON.stringify(path)},this.value)'></div>`}function days(){return `<div class="days">${D.map(i=>`<button class="${i===d?'':'alt'}" onclick="d=${i};render()">Tag ${i+1}</button>`).join('')}</div>`}function flight(g,t,label){return `<div class="flight"><b>${label}</b>${g.map(i=>`<p>${N(i)}</p>`).join('')}</div>`}function winner(k){return `<select onchange='set(["days",${d},"${k}"],this.value)'><option value="">Noch offen</option>${I.map(i=>`<option value="${i}" ${String(s.days[d][k])===String(i)?'selected':''}>${N(i)}</option>`).join('')}</select>`}
 function render(){let r=s.days[d],g=s.plan[d],h='';$('summary').textContent=I.length+' Spieler · '+D.length+' Tage · '+I.length*D.length+' Runden';$('nav').innerHTML=['Flights','Scores','Rangliste','Extras','Setup','Plätze'].map((n,i)=>`<button class="${tab===i?'':'alt'}" onclick="if(tab!==${i}){stopSpeech();}tab=${i};render()">${n}</button>`).join('');if(tab===0)h=`<section><h2>Spielplan</h2>${days()}<p>${E(r.date)} · ${E(r.course||'Golfplatz offen')}</p><div class="grid">${g.map((f,i)=>flight(f,r.times[i],'Flight '+(i+1)+' · '+f.length+'er')).join('')}</div><p>Alle Spieler spielen jeden Tag.</p></section><section><h2>Mitspieler-Matrix</h2><div class="scroll"><table><tr><th></th>${I.map(i=>`<th>${N(i)}</th>`).join('')}</tr>${I.map(i=>`<tr><th>${N(i)}</th>${I.map(j=>`<td>${i===j?'–':s.plan.filter(g=>g.some(f=>f.includes(i)&&f.includes(j))).length}</td>`).join('')}</tr>`).join('')}</table></div><p class="muted">Gemeinsame Flights, möglichst gleichmässig verteilt.</p><button onclick="generate()">Neu auslosen</button></section>`;
 if(tab===1)h=scoreView();
-if(tab===2){let rank=I.map(i=>({i,t:D.reduce((a,d)=>a+total(d,i),0),c:D.reduce((a,d)=>a+count(d,i),0)})).sort((a,b)=>b.t-a.t);h=`<section><h2>Gesamtwertung · ${brutto?'Brutto':'Netto'}</h2><div class="rank-actions"><button onclick="brutto=!brutto;render()">${brutto?'Netto':'Brutto'} anzeigen</button><button class="print-button" onclick="window.print()">&#128424; Rangliste drucken</button></div><div class="scroll"><table><tr><th>Rang</th><th>Name</th>${D.map(i=>`<th>T${i+1}</th>`).join('')}<th>Total</th></tr>${rank.map(x=>`<tr><td>${x.c?rank.findIndex(y=>y.t===x.t)+1:'–'}</td><td>${N(x.i)}</td>${D.map(i=>`<td>${count(i,x.i)?total(i,x.i):'–'}</td>`).join('')}<td><b>${x.c?x.t:'–'}</b></td></tr>`).join('')}</table></div><p class="muted">Zwischenstand inklusive unvollständiger Runden.</p></section><section class="screen-only"><h2>Tageswertung</h2><p class="print-only">Tag ${d+1} · ${E(r.date)} · ${E(r.course||'Golfplatz offen')}</p>${days()}${I.slice().sort((a,b)=>total(d,b)-total(d,a)).map(i=>`<p>${N(i)}: <b>${count(d,i)?total(d,i)+' Punkte':'–'}</b> (${count(d,i)}/18)</p>`).join('')}</section><div class="print-only">${D.map(k=>{let rr=s.days[k], rows=I.map(i=>({i,t:total(k,i),c:count(k,i)})).sort((a,b)=>Number(b.c>0)-Number(a.c>0)||b.t-a.t);return `<section class="daily-print"><h2>Tageswertung ${k+1} · ${brutto?'Brutto':'Netto'}</h2><p>${E(rr.date)} · ${E(rr.course||'Golfplatz offen')}</p><table><thead><tr><th>Rang</th><th>Spieler</th><th>Löcher</th><th>Stableford-Punkte</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.c?rows.findIndex(y=>y.c&&y.t===x.t)+1:'–'}</td><td>${N(x.i)}</td><td>${x.c}/18</td><td>${x.c?x.t:'–'}</td></tr>`).join('')}</tbody></table></section>`}).join('')}</div>`}
+if(tab===2){let rank=golfRankRows();h=`<section><h2>Gesamtwertung · ${brutto?'Brutto':'Netto'}</h2><div class="rank-actions"><button onclick="brutto=!brutto;render()">${brutto?'Netto':'Brutto'} anzeigen</button><button onclick="shareRankingPdf()">PDF teilen / drucken</button><button class="print-button" onclick="saveRankingPdf()">PDF speichern unter …</button><button class="alt" onclick="downloadRankingPdf()">PDF herunterladen</button><button class="alt" onclick="window.print()">Browser-Druck</button></div><p class="muted screen-only" id="pdfstatus" role="status">PDF enthält die Gesamtwertung und alle Tageswertungen. Auf iPad und iPhone: „PDF teilen / drucken“ wählen, dann im Teilen-Menü „Drucken“ oder „In Dateien sichern“.</p><div class="scroll"><table><tr><th>Rang</th><th>Name</th>${D.map(i=>`<th>T${i+1}</th>`).join('')}<th>Total</th></tr>${rank.map(x=>`<tr><td>${golfRankPosition(rank,x)}</td><td>${N(x.i)}</td>${D.map(i=>`<td>${count(i,x.i)?total(i,x.i):'–'}</td>`).join('')}<td><b>${x.c?x.t:'–'}</b></td></tr>`).join('')}</table></div><p class="muted">Zwischenstand inklusive unvollständiger Runden.</p></section><section class="screen-only"><h2>Tageswertung</h2><p class="print-only">Tag ${d+1} · ${E(r.date)} · ${E(r.course||'Golfplatz offen')}</p>${days()}${I.slice().sort((a,b)=>total(d,b)-total(d,a)).map(i=>`<p>${N(i)}: <b>${count(d,i)?total(d,i)+' Punkte':'–'}</b> (${count(d,i)}/18)</p>`).join('')}</section><div class="print-only">${D.map(k=>{let rr=s.days[k], rows=I.map(i=>({i,t:total(k,i),c:count(k,i)})).sort((a,b)=>Number(b.c>0)-Number(a.c>0)||b.t-a.t);return `<section class="daily-print"><h2>Tageswertung ${k+1} · ${brutto?'Brutto':'Netto'}</h2><p>${E(rr.date)} · ${E(rr.course||'Golfplatz offen')}</p><table><thead><tr><th>Rang</th><th>Spieler</th><th>Löcher</th><th>Stableford-Punkte</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.c?rows.findIndex(y=>y.c&&y.t===x.t)+1:'–'}</td><td>${N(x.i)}</td><td>${x.c}/18</td><td>${x.c?x.t:'–'}</td></tr>`).join('')}</tbody></table></section>`}).join('')}</div>`}
 if(tab===3)h=`<section><h2>Challenges</h2>${days()}<h3>Nearest to Pin</h3>${winner('pin')}${field('Meter',['days',d,'pinDist'],r.pinDist,'number')}<h3>Longest Drive</h3>${winner('drive')}${field('Meter',['days',d,'driveDist'],r.driveDist,'number')}</section><section><h2>Fotos des Tages</h2><input type="file" accept="image/*" multiple onchange="photos(this)"><div class="grid">${r.photos.map((x,i)=>`<div><img src="${E(x)}"><button class="alt" onclick="if(confirm('Foto entfernen?')){s.days[d].photos.splice(${i},1);render()}">Entfernen</button></div>`).join('')}</div></section>`;
 if(tab===4)h=`<section><h2>Reisegrösse</h2><div class="grid"><div><label>Anzahl Spieler</label><input id="numPlayers" type="number" min="2" max="24" value="${I.length}"></div><div><label>Anzahl Tage</label><input id="numDays" type="number" min="1" max="21" value="${D.length}"></div></div><p><button onclick="resize()">Übernehmen & Flights berechnen</button></p></section><section><h2>Spieler</h2><div class="grid">${I.map(i=>field('Spieler '+(i+1),['names',i],s.names[i])+field('Handicap Index (Plus-HCP negativ eingeben)',['hcp',i],s.hcp[i],'number')).join('')}</div></section><section><h2>Reiseplanung</h2>${D.map(i=>`<h3>Tag ${i+1}</h3><div class="grid">${field('Datum',['days',i,'date'],s.days[i].date,'date')}${field('Golfplatz',['days',i,'course'],s.days[i].course)}${''}</div>`).join('')}</section><section><h2>Backup</h2><div class="bulk-actions"><button onclick="backup()">Speichern unter …</button><button class="alt" onclick="shareBackup()">Datei teilen</button><button class="alt" onclick="downloadBackup()">Download</button></div><p class="muted" id="backupstatus" role="status">Wähle auf dem iPhone im Teilen-Menü „In Dateien sichern“. Auf anderen Browsern ggf. den Speicherort in den Download-Einstellungen wählen.</p><label>Backup importieren (ersetzt Daten)</label><input type="file" accept=".json" onchange="restore(this)"></section><section class="reset-section"><h2>Neue Reise beginnen</h2><p>Alle Spieler, Plätze, bisherigen Ergebnisse und Fotos auf diesem Gerät löschen. Sichere vorher ein Backup.</p><button class="danger" onclick="resetAll()">Alles zurücksetzen</button></section>`;if(tab===5)h=courseView();$('main').innerHTML=h+'<p class="muted" id="status"></p>';save()}
 function score(k,e){if(e.value!==''&&(!Number.isInteger(Number(e.value))||Number(e.value)<0||Number(e.value)>20)){e.value=s.scores[d][p][k];return}set(['scores',d,p,k],e.value);$('sum').textContent=total(d,p)+' Punkte'}async function photos(input){let day=d;for(let f of input.files){try{let u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();let c=document.createElement('canvas'),z=Math.min(1,700/Math.max(im.width,im.height));c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);s.days[day].photos.push(c.toDataURL('image/jpeg',.65));if(!save()){s.days[day].photos.pop();alert('Speicher voll');break}}catch(e){alert('Foto nicht lesbar')}}render()}async function restore(input){try{let x=JSON.parse(await input.files[0].text());if(!Array.isArray(x.names)||x.names.length<2||x.names.length>24||!Array.isArray(x.days)||x.days.length<1||x.days.length>21||x.plan.length!==x.days.length||!x.plan.every(g=>Array.isArray(g)&&(typeof g[0]==='number'?x.names.length===5&&g.length===2&&new Set(g).size===2&&g.every(i=>Number.isInteger(i)&&i>=0&&i<5):g.every(f=>Array.isArray(f)&&f.length>=2&&f.length<=4)&&g.flat().length===x.names.length&&new Set(g.flat()).size===x.names.length&&g.flat().every(i=>Number.isInteger(i)&&i>=0&&i<x.names.length)))||x.scores.length!==x.days.length||!x.scores.every(a=>a.length===x.names.length&&a.every(b=>b.length===18&&b.every(v=>v===''||Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=20)))||!x.days.every(a=>Array.isArray(a.photos)))throw Error();if(confirm('Daten ersetzen?')){importSequence++;scoreDraft=null;stopSpeech();s=x;migrate();render()}}catch(e){alert('Ungültiges Backup')}}
 let brutto=false,tee=0;
+/* V6.7: real, offline A4 PDF report; no print dialog, network or external library needed. */
+const PDF67W=841.89,PDF67H=595.28,PDF67M=36,PDF67TW=PDF67W-2*PDF67M;
+const pdf67Extra={'€':128,'‚':130,'ƒ':131,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
+function pdf67Bytes(value){
+ return Array.from(String(value??'').replace(/\s+/g,' ').normalize('NFC')).flatMap(ch=>{
+  let n=ch.codePointAt(0);
+  if((n>=32&&n<=126)||(n>=160&&n<=255))return [n];
+  if(pdf67Extra[ch])return [pdf67Extra[ch]];
+  let plain=ch.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return /^[ -~]+$/.test(plain)?Array.from(plain,c=>c.charCodeAt(0)):[63];
+ });
+}
+function pdf67Literal(bytes){return '('+bytes.map(b=>b>=32&&b<=126&&![40,41,92].includes(b)?String.fromCharCode(b):'\\'+b.toString(8).padStart(3,'0')).join('')+')'}
+/* Standard Helvetica/Helvetica-Bold glyph widths (WinAnsi encoding). */
+const pdf67Widths=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],pdf67WidthsB=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556];
+function pdf67Width(bytes,size,bold){let widths=bold?pdf67WidthsB:pdf67Widths;return bytes.reduce((a,b)=>a+(widths[b]||556),0)*size/1000}
+const pdf67Palette={ink:'0.145 0.22 0.31',muted:'0.36 0.43 0.51',blue:'0.88 0.92 0.96',line:'0.86 0.89 0.92',stripe:'0.965 0.975 0.985',gold:'0.96 0.93 0.86',white:'1 1 1'};
+function pdf67Rect(page,x,y,w,h,color){page.push(color+' rg '+x.toFixed(2)+' '+(PDF67H-y-h).toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f')}
+function pdf67Text(page,value,x,y,{size=11,bold=false,color=pdf67Palette.ink,align='left',width=0,minSize=8}={}){
+ let b=pdf67Bytes(value),w=pdf67Width(b,size,bold);
+ if(width&&w>width){size=Math.max(minSize,Math.min(size,size*width/w));w=pdf67Width(b,size,bold);if(w>width){while(b.length&&pdf67Width([...b,133],size,bold)>width)b.pop();b.push(133);w=pdf67Width(b,size,bold)}}
+ if(align==='center')x-=w/2;else if(align==='right')x-=w;
+ page.push('BT '+color+' rg /'+(bold?'FB':'FR')+' '+size.toFixed(2)+' Tf 1 0 0 1 '+x.toFixed(2)+' '+(PDF67H-y).toFixed(2)+' Tm '+pdf67Literal(b)+' Tj ET');
+}
+function golfRankRows(day=null){
+ const days=day===null?D:[day];
+ return I.map(i=>({i,t:days.reduce((a,k)=>a+total(k,i),0),c:days.reduce((a,k)=>a+count(k,i),0)})).sort((a,b)=>Number(b.c>0)-Number(a.c>0)||b.t-a.t||a.i-b.i);
+}
+function golfRankPosition(rows,row){return row.c?rows.findIndex(x=>x.c>0&&x.t===row.t)+1:'–'}
+function pdf67Date(value){let m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'.'+m[2]+'.'+m[1]:value||'Datum offen'}
+function pdf67Name(i){return s.names[i]||'Spieler '+(i+1)}
+function pdf67Table(page,y,cols,rows){
+ const x0=PDF67M,rh=16,hh=22;
+ pdf67Rect(page,x0,y,PDF67TW,hh,pdf67Palette.blue);
+ let x=x0;
+ for(let c of cols){
+  pdf67Text(page,c.label,c.left?x+9:x+c.w/2,y+14.5,{bold:true,size:10,align:c.left?'left':'center',width:c.w-14});x+=c.w;
+ }
+ y+=hh;
+ for(let j=0;j<rows.length;j++){
+  if(j%2===0)pdf67Rect(page,x0,y,PDF67TW,rh,pdf67Palette.stripe);
+  x=x0;for(let i=0;i<cols.length;i++){let c=cols[i];
+   if(c.total)pdf67Rect(page,x,y,c.w,rh,pdf67Palette.gold);
+   pdf67Text(page,rows[j][i],c.left?x+9:x+c.w/2,y+11.5,{size:10.5,bold:!!c.total,align:c.left?'left':'center',width:c.w-14});x+=c.w;
+  }y+=rh;
+ }
+ pdf67Rect(page,x0,y,PDF67TW,.8,pdf67Palette.line);
+ return y;
+}
+function buildRankingPdf(){
+ const pages=[],mode=brutto?'Brutto':'Netto';
+ function newPage(subtitle){
+  const pg=[];pages.push(pg);
+  pdf67Text(pg,"Harry's Golftrip",PDF67M,44,{size:26,bold:true});
+  pdf67Text(pg,'Stableford '+mode,PDF67W-PDF67M,35,{size:13,bold:true,align:'right'});
+  pdf67Text(pg,I.length+' Spieler  ·  '+D.length+' Golftage',PDF67W-PDF67M,50,{size:10,color:pdf67Palette.muted,align:'right'});
+  pdf67Rect(pg,PDF67M,61,PDF67TW,1,pdf67Palette.line);
+  pdf67Text(pg,subtitle,PDF67M,82,{size:15,bold:true});
+  return pg;
+ }
+ let overall=golfRankRows();
+ // All days are included, split into groups when needed to keep columns readable.
+ for(let first=0;first<D.length;first+=9){
+  const subset=D.slice(first,first+9),more=D.length>9;
+  let pg=newPage('Gesamtwertung'+(more?' · Tag '+(first+1)+'–'+(first+subset.length):''));
+  let rankW=49,nameW=200,totalW=74,dayW=(PDF67TW-rankW-nameW-totalW)/subset.length;
+  let cols=[{label:'Rang',w:rankW},{label:'Spieler',w:nameW,left:true},...subset.map(k=>({label:'Tag '+(k+1),w:dayW})),{label:'Total',w:totalW,total:true}];
+  pdf67Table(pg,95,cols,overall.map(row=>[golfRankPosition(overall,row),pdf67Name(row.i),...subset.map(k=>count(k,row.i)?total(k,row.i):'–'),row.c?row.t:'–']));
+ }
+ let pg=null,y=0,used=0;
+ for(let k of D){
+  let rows=golfRankRows(k),block=36+22+16*rows.length+15;
+  if(!pg||used===2||y+block>550){pg=newPage('Tageswertungen');y=96;used=0;}
+  let r=s.days[k];
+  pdf67Text(pg,'Tageswertung '+(k+1),PDF67M,y+12,{size:13,bold:true});
+  pdf67Text(pg,pdf67Date(r.date)+'  ·  '+(r.course||'Golfplatz offen'),PDF67M,y+27,{size:10.5,color:pdf67Palette.muted,width:PDF67TW,minSize:8});
+  let cols=[{label:'Rang',w:65},{label:'Spieler',w:PDF67TW-65-125-155,left:true},{label:'Löcher',w:125},{label:'Stableford-Punkte',w:155,total:true}];
+  y=pdf67Table(pg,y+35,cols,rows.map(row=>[golfRankPosition(rows,row),pdf67Name(row.i),row.c+'/18',row.c?row.t:'–']))+20;used++;
+ }
+ pages.forEach((page,i)=>{
+  pdf67Rect(page,PDF67M,554,PDF67TW,.8,pdf67Palette.line);
+  pdf67Text(page,'Zwischenstand inklusive unvollständiger Runden.  ·  – = keine Wertung',PDF67M,570,{size:9,color:pdf67Palette.muted});
+  pdf67Text(page,'Seite '+(i+1)+' / '+pages.length,PDF67W-PDF67M,570,{size:9,color:pdf67Palette.muted,align:'right'});
+ });
+ const objects=[null,'<< /Type /Catalog /Pages 2 0 R >>','',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'];
+ let kids=[];
+ for(let page of pages){
+  const id=objects.length,content=page.join('\n')+'\n';kids.push(id+' 0 R');
+  objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PDF67W+' '+PDF67H+'] /Resources << /Font << /FR 3 0 R /FB 4 0 R >> >> /Contents '+(id+1)+' 0 R >>','<< /Length '+content.length+' >>\nstream\n'+content+'endstream');
+ }
+ objects[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
+ let pdf='%PDF-1.4\n',offsets=[0];
+ for(let i=1;i<objects.length;i++){offsets.push(pdf.length);pdf+=i+' 0 obj\n'+objects[i]+'\nendobj\n'}
+ let start=pdf.length;
+ pdf+='xref\n0 '+objects.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
+ return new Blob([pdf],{type:'application/pdf'});
+}
+function rankingPdfFile(){
+ let now=new Date(),date=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ return new File([buildRankingPdf()],'Harrys-Golftrip-Rangliste-'+(brutto?'Brutto':'Netto')+'-'+date+'.pdf',{type:'application/pdf'});
+}
+function rankingPdfStatus(msg){let el=$('pdfstatus');if(el)el.textContent=msg}
+function canShareRanking(file){try{return typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]})}catch(e){return false}}
+function downloadRankingPdf(file){
+ try{
+  file=file||rankingPdfFile();
+  const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  rankingPdfStatus('PDF-Download gestartet. Auf dem iPad die PDF in „Dateien“ öffnen, dann Teilen und Drucken wählen.');
+ }catch(e){rankingPdfStatus('PDF-Download fehlgeschlagen. Bitte erneut versuchen.')}
+}
+async function shareRankingPdf(){
+ try{
+  const file=rankingPdfFile();
+  if(!canShareRanking(file)){downloadRankingPdf(file);return}
+  // Called synchronously from the button's click; preserves native user activation.
+  await navigator.share({files:[file],title:'Harry’s Golftrip – Rangliste'});
+  rankingPdfStatus('PDF an die gewählte Teilen-Funktion übergeben.');
+ }catch(e){rankingPdfStatus(e.name==='AbortError'?'Teilen abgebrochen.':'Teilen nicht möglich. Bitte „PDF herunterladen“ wählen.')}
+}
+async function saveRankingPdf(){
+ try{
+  const file=rankingPdfFile();
+  if(typeof window.showSaveFilePicker==='function'){
+   const handle=await window.showSaveFilePicker({suggestedName:file.name,id:'golftrip-ranking',types:[{description:'PDF-Dokument',accept:{'application/pdf':['.pdf']}}]});
+   const writer=await handle.createWritable();try{await writer.write(file);await writer.close()}catch(e){try{await writer.abort()}catch{}throw e}
+   rankingPdfStatus('PDF gespeichert: '+file.name);return;
+  }
+  if(canShareRanking(file)){
+   await navigator.share({files:[file],title:'Harry’s Golftrip – Rangliste'});
+   rankingPdfStatus('PDF an die gewählte Teilen-Funktion übergeben.');return;
+  }
+  downloadRankingPdf(file);
+ }catch(e){rankingPdfStatus(e.name==='AbortError'?'Speichern abgebrochen.':'Speichern nicht möglich. Bitte „PDF herunterladen“ wählen.')}
+}
+
 function newTee(){return {name:'Standard',cr:'',slope:'',par:Array(18).fill(''),si:Array(18).fill(''),photo:''}}
 function T(d,p){let r=s.days[d];return r.tees[r.choice[p]]||r.tees[0]}
 function valid(t){return t.cr!==''&&Number(t.cr)>0&&Number(t.slope)>=55&&Number(t.slope)<=155&&t.par.every(x=>[3,4,5,6].includes(Number(x)))&&new Set(t.si.map(Number)).size===18&&t.si.every(x=>Number.isInteger(Number(x))&&Number(x)>=1&&Number(x)<=18)}
