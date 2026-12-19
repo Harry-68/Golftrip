@@ -1,10 +1,10 @@
-# Harry’s Golftrip V8.0 Cloud – persönlich konfiguriert
+# Harry’s Golftrip V8.1 Cloud – persönlich konfiguriert
 
 ## Update
 1. In der bisherigen App unter Setup ein Backup exportieren.
-2. ZIP entpacken und die sieben Website-Dateien ins Hauptverzeichnis von harry-68/Golftrip hochladen (bestehende Dateien ersetzen). Die zusätzlich enthaltene SQL-Datei cloud-gastzugang.sql nur im bestehenden Supabase-Projekt ausführen, nicht bei GitHub hochladen.
+2. ZIP entpacken und die sieben Website-Dateien ins Hauptverzeichnis von harry-68/Golftrip hochladen (bestehende Dateien ersetzen). Das Update enthält nur die sieben Website-Dateien. Die SQL-Datei aus V8.0 muss nicht erneut ausgeführt werden.
 3. In GitHub Commit changes wählen. Nach Veröffentlichung die Seite neu laden.
-Der lokale Speicherschlüssel ist unverändert. Bis zur Einrichtung der Cloud funktioniert die App weiterhin lokal. Die grundlegende SQL-Einrichtung von V7.0 muss nicht wiederholt werden. Für den neuen Gastzugang ist einmalig cloud-gastzugang.sql im bestehenden Supabase-Projekt erforderlich.
+Der lokale Speicherschlüssel ist unverändert. Bis zur Einrichtung der Cloud funktioniert die App weiterhin lokal. Die grundlegende SQL-Einrichtung von V7.0 muss nicht wiederholt werden. Falls der Gastzugang noch nicht eingerichtet wurde, ist einmalig cloud-gastzugang.sql aus dem V8.0-Paket im bestehenden Supabase-Projekt erforderlich.
 
 ## Backup
 Setup > Speichern unter … öffnet auf unterstützten Browsern einen Speicherdialog.
@@ -48,7 +48,7 @@ Offizielle Hilfe: https://supabase.com/docs/guides/getting-started/api-keys und 
 
 ### 2. App aktualisieren
 Auf allen Geräten vorher ein lokales Backup der jeweiligen Reise erstellen (Setup > Speichern unter).
-Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V8.0 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
+Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V8.1 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
 
 ### 3. Erstes Gerät (mit dem richtigen, aktuellsten Datenstand)
 Cloud-Status im App-Kopf oder Setup öffnen. Project URL und Publishable key sind bereits vorkonfiguriert. Mit dem in Schritt 1 erstellten Benutzer anmelden. Die App zeigt beim ersten Abgleich eine Auswahl an: Wenn noch kein Cloud-Datenstand existiert, «Dieses Gerät übernehmen» wählen. Damit wird die vorhandene Reise in deinem privaten Cloud-Konto gespeichert.
@@ -96,3 +96,7 @@ Unter Plätze den Tagesplatz und seine Abschläge (Course Rating, Slope, Par, St
 6. Jeder, der den Link besitzt, kann ihn weiterleiten und die freigegebenen Ergebnisse sehen. Der Gastlink kann deaktiviert werden. Beim Wechsel bzw. Archivieren einer Reise oder beim Backup-Import wird die Freigabe ebenfalls beendet. Die Sperrung wird erst mit einer erfolgreichen Cloud-Synchronisation wirksam. Eine erneute Aktivierung erzeugt einen neuen Link. Der Gastzugang funktioniert nur mit dem für diese Ausgabe vorkonfigurierten Projekt.
 
 Der Gastlink dient zum Lesen der aktuellen Reise; eine separate Anmeldung und eigene Score-Eingabe für Mitspieler bleibt ein späterer Ausbauschritt. Gäste bekommen keine persönlichen Anmeldedaten des Eigentümers. Die Gastfunktion, Archivierung, Platzübernahme und die Synchronisation wurden mit simuliertem Supabase-Server getestet. Die SQL-Ausführung in Harrys tatsächlichem Projekt und die Geräteprüfung müssen nach der Installation erfolgen. Vor dem Aktualisieren bitte Backup auf allen Geräten erstellen und anschliessend alle Geräte auf V8.0 bringen.
+
+
+## Lochresultate im Ausdruck (V8.1)
+Der PDF-Ausdruck und Browser-Druck aus Rangliste enthalten nach der bisherigen Gesamt- und Tageswertung für jeden Golftag zusätzlich zwei Score-Tabellen: Stableford Netto und Stableford Brutto mit den Punkten für Loch 1 bis 18 und der jeweiligen Summe. Beide Tabellen sind immer enthalten, unabhängig vom gewählten Ranglistenmodus. Fehlende oder nicht berechenbare Lochpunkte erscheinen als «–», tatsächlich gewertete Löcher mit null Punkten als «0». Bei alten manuellen Netto-Punkten ohne Schläge können Brutto-Werte nicht automatisch errechnet werden. Bei fehlenden Abschlag- oder Handicap-Daten bleiben nicht berechenbare Werte ebenfalls offen. Keine neue SQL-Einrichtung nötig, sofern der V8.0-Gastzugang bereits eingerichtet wurde.
