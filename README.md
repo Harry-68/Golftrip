@@ -1,4 +1,4 @@
-# Harry’s Golftrip V8.1 Cloud – persönlich konfiguriert
+# Harry’s Golftrip V8.2 Cloud – persönlich konfiguriert
 
 ## Update
 1. In der bisherigen App unter Setup ein Backup exportieren.
@@ -48,7 +48,7 @@ Offizielle Hilfe: https://supabase.com/docs/guides/getting-started/api-keys und 
 
 ### 2. App aktualisieren
 Auf allen Geräten vorher ein lokales Backup der jeweiligen Reise erstellen (Setup > Speichern unter).
-Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V8.1 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
+Die sieben Website-Dateien (index.html, manifest.json, sw.js, icon.png, icon192.png, icon512.png, README.md) wie gewohnt im GitHub-Hauptverzeichnis ersetzen. Die SQL-Datei nur im Supabase SQL Editor verwenden. Nach GitHub-Veröffentlichung die App vollständig schliessen und öffnen; prüfen, ob der Header V8.2 CLOUD anzeigt. Die frühere Version 6.7 speichert nur lokal.
 
 ### 3. Erstes Gerät (mit dem richtigen, aktuellsten Datenstand)
 Cloud-Status im App-Kopf oder Setup öffnen. Project URL und Publishable key sind bereits vorkonfiguriert. Mit dem in Schritt 1 erstellten Benutzer anmelden. Die App zeigt beim ersten Abgleich eine Auswahl an: Wenn noch kein Cloud-Datenstand existiert, «Dieses Gerät übernehmen» wählen. Damit wird die vorhandene Reise in deinem privaten Cloud-Konto gespeichert.
@@ -100,3 +100,7 @@ Der Gastlink dient zum Lesen der aktuellen Reise; eine separate Anmeldung und ei
 
 ## Lochresultate im Ausdruck (V8.1)
 Der PDF-Ausdruck und Browser-Druck aus Rangliste enthalten nach der bisherigen Gesamt- und Tageswertung für jeden Golftag zusätzlich zwei Score-Tabellen: Stableford Netto und Stableford Brutto mit den Punkten für Loch 1 bis 18 und der jeweiligen Summe. Beide Tabellen sind immer enthalten, unabhängig vom gewählten Ranglistenmodus. Fehlende oder nicht berechenbare Lochpunkte erscheinen als «–», tatsächlich gewertete Löcher mit null Punkten als «0». Bei alten manuellen Netto-Punkten ohne Schläge können Brutto-Werte nicht automatisch errechnet werden. Bei fehlenden Abschlag- oder Handicap-Daten bleiben nicht berechenbare Werte ebenfalls offen. Keine neue SQL-Einrichtung nötig, sofern der V8.0-Gastzugang bereits eingerichtet wurde.
+
+
+## Schläge pro Loch (V8.2)
+Die private Tagesrangliste zeigt nun aufklappbare Lochresultate mit drei Tabellen: tatsächliche Schläge, Stableford Netto und Stableford Brutto. Alle drei werden im PDF und Browser-Druck für alle Golftage ausgegeben, unabhängig vom ausgewählten Ranglistenmodus. X bedeutet gestrichenes Loch; «–» bedeutet nicht erfasst bzw. nicht berechenbar. Das Total der Schläge wird nur ausgewiesen, wenn alle 18 Löcher mit einer numerischen Schlagzahl erfasst wurden. Bei alten reinen Stableford-Punkten ohne Schlagzahlen bleiben die Schläge offen. Die Gastansicht zeigt wie bisher nur die freigegebenen Ranglistenpunkte, keine privaten Rohschläge. Keine Änderung an Supabase notwendig.
